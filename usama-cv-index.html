@@ -28,20 +28,21 @@
 <meta name="geo.position" content="24.7136;46.6753">
 <meta name="ICBM" content="24.7136, 46.6753">
 <style>
-:root{--bg:#f3f4ff;--card:#fff;--primary:#5c6ac4;--primary-dark:#3c3f91;--accent:#f59e0b;--text:#1f2a37;--muted:#6b7280;--border:#e5e7eb}
+:root{--bg:#f2f7f4;--card:#fff;--primary:#074d2b;--primary-dark:#053a22;--accent:#f59e0b;--text:#1f2a37;--muted:#6b7280;--border:#e5e7eb}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#eef2ff,#fdf2f8);color:var(--text);min-height:100vh;width:100%}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:linear-gradient(135deg,#eef7f2,#f8f6ec);color:var(--text);min-height:100vh;width:100%}
+h1,h2,h3,.book-cover h1{font-family:"Playfair Display",Georgia,serif;letter-spacing:-.02em}
 main{max-width:1100px;margin:0 auto;padding:2rem 1rem 3rem;display:flex;flex-direction:column;gap:1.5rem}
-.card{background:var(--card);border-radius:20px;box-shadow:0 20px 40px rgba(92,106,196,.15);padding:1.8rem;border:1px solid rgba(92,106,196,.08)}
+.card{background:var(--card);border-radius:20px;box-shadow:0 20px 40px rgba(7,77,43,.14);padding:1.8rem;border:1px solid rgba(7,77,43,.08)}
 .hero{position:relative;overflow:hidden}
-.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(92,106,196,.2),transparent 55%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at top right,rgba(7,77,43,.2),transparent 55%);pointer-events:none}
 .hero h1{margin:0;font-size:2.4rem}
 .hero .tagline{color:var(--primary-dark);font-weight:600;margin:.3rem 0 1rem;font-size:1.05rem}
 .summary{color:var(--muted);line-height:1.6;font-size:1rem}
 .quick-info{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
-.badge{background:rgba(92,106,196,.1);color:var(--primary-dark);padding:.4rem .75rem;border-radius:999px;font-size:.9rem}
-.seo-bar{background:var(--card);border-radius:16px;box-shadow:0 8px 24px rgba(92,106,196,.12);padding:1.2rem 1.5rem;border:1px solid rgba(92,106,196,.08)}
+.badge{background:rgba(7,77,43,.1);color:var(--primary-dark);padding:.4rem .75rem;border-radius:999px;font-size:.9rem}
+.seo-bar{background:var(--card);border-radius:16px;box-shadow:0 8px 24px rgba(7,77,43,.12);padding:1.2rem 1.5rem;border:1px solid rgba(7,77,43,.08)}
 .seo-bar h2{margin:0 0 .8rem;font-size:1.1rem;color:var(--primary-dark)}
 .seo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
 .seo-item{display:flex;align-items:flex-start;gap:.6rem;font-size:.88rem;line-height:1.5}
@@ -64,14 +65,14 @@ nav.breadcrumb span{margin:0 .35rem}
 @media(max-width:900px){.cv-layout{grid-template-columns:1fr}.hero h1{font-size:1.8rem}}
 .section-title{font-size:1.15rem;font-weight:700;margin:1.2rem 0 .75rem;display:flex;align-items:center;gap:.4rem}
 .section-title:first-child{margin-top:0}
-.timeline{border-left:3px solid rgba(92,106,196,.2);padding-left:1rem;display:flex;flex-direction:column;gap:1.5rem}
+.timeline{border-left:3px solid rgba(7,77,43,.2);padding-left:1rem;display:flex;flex-direction:column;gap:1.5rem}
 .timeline-item{position:relative}
-.timeline-item::before{content:"";position:absolute;left:-1.53rem;top:.3rem;width:12px;height:12px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 6px rgba(92,106,196,.15)}
+.timeline-item::before{content:"";position:absolute;left:-1.53rem;top:.3rem;width:12px;height:12px;border-radius:50%;background:var(--primary);box-shadow:0 0 0 6px rgba(7,77,43,.14)}
 .timeline-item h3{margin:0;font-size:1.05rem}
 .timeline-item h4{margin:.15rem 0 .4rem;color:var(--muted);font-weight:500}
 .timeline-item ul{margin:0;padding-left:1.1rem;color:var(--muted);line-height:1.5}
 .skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem}
-.skill-card{border:1px dashed rgba(92,106,196,.3);border-radius:16px;padding:.9rem}
+.skill-card{border:1px dashed rgba(7,77,43,.3);border-radius:16px;padding:.9rem}
 .skill-card h4{margin:0 0 .4rem;font-size:.95rem;color:var(--primary-dark)}
 .skill-card p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.4}
 .language-list{display:flex;flex-direction:column;gap:.8rem}
@@ -79,19 +80,19 @@ nav.breadcrumb span{margin:0 .35rem}
 .progress{flex:1;height:8px;border-radius:999px;background:#e5e7eb;overflow:hidden}
 .progress span{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--primary),var(--accent))}
 .accordion{display:flex;flex-direction:column;gap:.6rem}
-.accordion button{width:100%;text-align:left;border:none;border-radius:14px;padding:.9rem 1rem;font-weight:600;font-size:.95rem;background:rgba(92,106,196,.08);color:var(--primary-dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.accordion button{width:100%;text-align:left;border:none;border-radius:14px;padding:.9rem 1rem;font-weight:600;font-size:.95rem;background:rgba(7,77,43,.08);color:var(--primary-dark);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
 .accordion button span.chevron{transition:transform .2s ease}
-.panel{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#fff;border-radius:12px;border:1px solid rgba(92,106,196,.12);padding:0 1rem}
+.panel{max-height:0;overflow:hidden;transition:max-height .3s ease;background:#fff;border-radius:12px;border:1px solid rgba(7,77,43,.12);padding:0 1rem}
 .panel.open{padding:.8rem 1rem 1rem}
 .panel ul{margin:0;padding-left:1rem;color:var(--muted);font-size:.92rem;line-height:1.5}
 .cover-letter p{margin:0 0 1rem;line-height:1.6;color:var(--muted)}
 .cover-letter strong{color:var(--primary-dark)}
 .toc{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
-.toc a{display:inline-block;background:rgba(92,106,196,.08);color:var(--primary-dark);padding:.35rem .7rem;border-radius:999px;font-size:.82rem;text-decoration:none;font-weight:600;transition:background .2s}
-.toc a:hover{background:rgba(92,106,196,.2)}
+.toc a{display:inline-block;background:rgba(7,77,43,.08);color:var(--primary-dark);padding:.35rem .7rem;border-radius:999px;font-size:.82rem;text-decoration:none;font-weight:600;transition:background .2s}
+.toc a:hover{background:rgba(7,77,43,.2)}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding-bottom:1rem}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
-body.dark{--bg:#0f172a;--card:#111827;--text:#f8fafc;--muted:#c7d2fe;--border:#1f2937;background:radial-gradient(circle at top,#1e1b4b,#0f172a)}
+body.dark{--bg:#0f172a;--card:#111827;--text:#f8fafc;--muted:#c7d2fe;--border:#1f2937;background:radial-gradient(circle at top,#0a2a1f,#071a13)}
 body.dark .card,body.dark .seo-bar{border-color:rgba(147,197,253,.2);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 body.dark .skill-card{border-color:rgba(147,197,253,.3)}
 body.dark .accordion button{background:rgba(99,102,241,.2);color:#e0e7ff}
@@ -162,17 +163,18 @@ body.dark .toc a{background:rgba(99,102,241,.2);color:#c7d2fe}
 }
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap">
 <style>
-.book-cover{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:linear-gradient(135deg,#3c3f91,#5c6ac4);color:#fff;perspective:1200px;transform-style:preserve-3d;transform-origin:left center}
+.book-cover{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:linear-gradient(135deg,#053a22,#074d2b);color:#fff;perspective:1200px;transform-style:preserve-3d;transform-origin:left center}
 .book-cover.open{pointer-events:none}
 .book-cover .cover-inner{transform-style:preserve-3d;text-align:center;padding:2rem}
 .book-cover h1{font-size:clamp(2.4rem,6vw,4rem);margin:0;letter-spacing:-.02em}
 .book-cover p{margin:.5rem 0 2rem;opacity:.85;font-size:1.1rem}
 .book-cover .open-btn{background:#f59e0b;color:#1f2a37;border:none;padding:14px 28px;border-radius:999px;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .book-cover .open-btn:hover{transform:translateY(-2px)}
-.book-spine{position:fixed;left:0;top:0;bottom:0;width:18px;background:linear-gradient(90deg,#2a2d6e,#3c3f91);z-index:999;box-shadow:2px 0 12px rgba(0,0,0,.25)}
-.cv-download-fab{position:fixed;bottom:24px;right:24px;z-index:900;background:#5c6ac4;color:#fff;border:none;padding:14px 22px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 12px 30px rgba(92,106,196,.4);display:inline-flex;align-items:center;gap:8px;text-decoration:none}
-.cv-download-fab:hover{transform:translateY(-3px);background:#3c3f91}
+.book-spine{position:fixed;left:0;top:0;bottom:0;width:18px;background:linear-gradient(90deg,#03261a,#053a22);z-index:999;box-shadow:2px 0 12px rgba(0,0,0,.25)}
+.cv-download-fab{position:fixed;bottom:24px;right:24px;z-index:900;background:#074d2b;color:#fff;border:none;padding:14px 22px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 12px 30px rgba(7,77,43,.4);display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.cv-download-fab:hover{transform:translateY(-3px);background:#053a22}
 @media(prefers-reduced-motion:reduce){.book-cover{display:none}.book-spine{display:none}}
 </style>
 </head>
@@ -315,8 +317,8 @@ body.dark .toc a{background:rgba(99,102,241,.2);color:#c7d2fe}
       <h2 class="section-title" id="education"><span>🎓</span> Education</h2>
       <ul class="summary" style="list-style:none;padding:0">
         <li style="margin-bottom:1rem;font-family:system-ui,-apple-system,sans-serif;" itemscope itemtype="https://schema.org/EducationalOccupationalCredential">
-          <strong itemprop="name" style="color:#1a365d;font-size:1.1rem;">Bachelor of Software Engineering</strong><br>
-          <span style="color:#4a5568;font-size:0.95rem;">
+          <strong itemprop="name" style="color:#053a22;font-size:1.1rem;">Bachelor of Software Engineering</strong><br>
+          <span style="color:#374151;font-size:0.95rem;">
             <time datetime="2014">2014</time> · 
             <span itemprop="awardedBy" itemscope itemtype="https://schema.org/EducationalOrganization">
               <span itemprop="name">NED University of Engineering &amp; Technology</span>, 

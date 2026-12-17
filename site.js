@@ -141,19 +141,11 @@ const savedTheme = localStorage.getItem('theme') || (matchMedia('(prefers-color-
 applyTheme(savedTheme);
 if (themeToggle) themeToggle.addEventListener('click', () => applyTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark'));
 
-// Fire cursor canvas
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const canvas = document.createElement('canvas');
-  canvas.id = 'fire-canvas';
-  document.body.appendChild(canvas);
-  const ctx = canvas.getContext('2d');
-  let w = 0, h = 0;
-  const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
-  resize();
-  window.addEventListener('resize', resize);
+// Fire cursor canvas: mouse devices only, created on first move, sleeps when idle
+if (motion.matches) {
+  let canvas, ctx, w = 0, h = 0, mx = 0, my = 0, running = false, glowLife = 0;
   const particles = [];
-  let mx = w / 2, my = h / 2;
-  window.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; for (let i = 0; i < 6; i++) particles.push({x: mx, y: my, vx: (Math.random() - .5) * 2, vy: (Math.random() - .5) * 2 - 1, life: 1, size: Math.random() * 3 + 1.5}); });
+  const resize = () => { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; };
   const tick = () => {
     ctx.globalCompositeOperation = 'source-over';
     ctx.clearRect(0, 0, w, h);
@@ -171,17 +163,33 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       ctx.arc(p.x, p.y, p.size * 4, 0, Math.PI * 2);
       ctx.fill();
     }
-    // glow at cursor
-    const glow = ctx.createRadialGradient(mx, my, 0, mx, my, 90);
-    glow.addColorStop(0, 'rgba(255,180,60,.35)');
-    glow.addColorStop(1, 'rgba(255,80,10,0)');
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(mx, my, 90, 0, Math.PI * 2);
-    ctx.fill();
-    requestAnimationFrame(tick);
+    glowLife = Math.max(0, glowLife - .02);
+    if (glowLife > 0) {
+      const glow = ctx.createRadialGradient(mx, my, 0, mx, my, 90);
+      glow.addColorStop(0, `rgba(255,180,60,${.35 * glowLife})`);
+      glow.addColorStop(1, 'rgba(255,80,10,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(mx, my, 90, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    running = particles.length > 0 || glowLife > 0;
+    if (running) requestAnimationFrame(tick);
   };
-  tick();
+  window.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' || !motion.matches) return;
+    if (!canvas) {
+      canvas = document.createElement('canvas');
+      canvas.id = 'fire-canvas';
+      document.body.appendChild(canvas);
+      ctx = canvas.getContext('2d');
+      resize();
+      window.addEventListener('resize', resize);
+    }
+    mx = e.clientX; my = e.clientY; glowLife = 1;
+    for (let i = 0; i < 6; i++) particles.push({x: mx, y: my, vx: (Math.random() - .5) * 2, vy: (Math.random() - .5) * 2 - 1, life: 1, size: Math.random() * 3 + 1.5});
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  }, {passive: true});
 }
 
 // Bottom tab bar active state (mobile app feel)
@@ -197,7 +205,9 @@ if (bottomNav) {
     }
     tabs.forEach(t => t.classList.toggle('active', t.getAttribute('href') === '#' + current.id));
   }
-  window.addEventListener('scroll', updateTab, {passive: true});
-  updateTab();
+  let tabFrame = 0;
+  const queueTab = () => { if (!tabFrame) tabFrame = requestAnimationFrame(() => { tabFrame = 0; updateTab(); }); };
+  window.addEventListener('scroll', queueTab, {passive: true});
+  window.addEventListener('load', queueTab);
   tabs.forEach(t => t.addEventListener('click', () => setTimeout(updateTab, 400)));
 }

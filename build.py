@@ -33,6 +33,20 @@ from bs4 import BeautifulSoup
 
 
 
+SOC_PATHS={
+ 'phone':'<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>',
+ 'mail':'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/>',
+ 'pin':'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
+ 'globe':'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>',
+ 'linkedin':'<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+ 'github':'<path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/>',
+ 'facebook':'<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
+ 'instagram':'<rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/>',
+}
+def soc(name):
+    return f'<svg class="ci" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{SOC_PATHS[name]}</svg>'
+SOCIALS=[('linkedin','LinkedIn','https://www.linkedin.com/in/usama-khan-ai-mlops'),('github','GitHub','https://github.com/ai-ml-software'),('facebook','Facebook','https://www.facebook.com/685usamakhan'),('instagram','Instagram','https://www.instagram.com/685usamakhan/')]
+
 def icon(name):
     return f'<img class="icon" src="media/{name}.svg" alt="" width="22" height="22">'
 
@@ -54,12 +68,12 @@ def page(title,description,body,schema,path=''):
 <link rel="preload" as="font" href="media/manrope.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css"><script defer src="site.js"></script>
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org',**schema},ensure_ascii=False)}</script></head>
-<body id="home"><a class="skip" href="#main">Skip to content</a>{body}</body></html>'''
+<body id="home"><a class="skip" href="#main">Skip to content</a>{body}<a class="wa-float" href="https://wa.me/966510451995?text=Hi%20Usama%2C%20I%20found%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat with Usama on WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="currentColor"><path d="M16.04 3C9.06 3 3.4 8.66 3.4 15.64c0 2.23.58 4.4 1.69 6.32L3.3 28.5l6.7-1.76a12.6 12.6 0 0 0 6.04 1.54h.01c6.97 0 12.64-5.67 12.64-12.64 0-3.38-1.32-6.55-3.7-8.94A12.56 12.56 0 0 0 16.04 3zm0 23.15h-.01a10.5 10.5 0 0 1-5.35-1.47l-.38-.23-3.98 1.04 1.06-3.88-.25-.4a10.47 10.47 0 0 1-1.6-5.57c0-5.8 4.72-10.51 10.52-10.51 2.8 0 5.44 1.1 7.42 3.08a10.43 10.43 0 0 1 3.08 7.43c0 5.8-4.72 10.51-10.51 10.51zm5.77-7.87c-.32-.16-1.87-.92-2.16-1.03-.29-.1-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.68.08-.32-.16-1.33-.49-2.54-1.57-.94-.84-1.57-1.87-1.76-2.19-.18-.32-.02-.49.14-.65.14-.14.32-.37.47-.55.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.55-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.6c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.63s1.13 3.05 1.29 3.26c.16.21 2.22 3.39 5.38 4.75.75.32 1.34.52 1.8.66.75.24 1.44.2 1.98.12.6-.09 1.87-.76 2.13-1.5.26-.74.26-1.37.18-1.5-.08-.13-.29-.21-.6-.37z"/></svg></a></body></html>'''
 
 cards = ''
 for index,(slug,name,kind,role,dates,domain,summary,context,work) in enumerate(projects):
     name,role = escape(name),escape(role)
-    preview = f'<img loading="lazy" src="media/work{index}.webp" width="1366" height="840" alt="{name} — {summary}">'
+    preview = f'<img loading="lazy" decoding="async" src="media/work{index}-700.webp" srcset="media/work{index}-700.webp 700w, media/work{index}.webp 1366w" sizes="(max-width: 700px) 92vw, 560px" width="1366" height="840" alt="{name} — {summary}">'
     cards += f'<a class="project" data-kind="{kind}" href="{slug}.html"><div>{preview}</div><small>{kind} · {dates}</small><h3>{name} {arrow}</h3><p>{role}</p></a>\n'
     related = projects[[3,2,1,4,3,8,4,1,5][index]]
     links = f'<a class="btn" href="https://{domain}">{"App Store" if index==6 else "Visit live site"} {arrow}</a>'
@@ -122,8 +136,8 @@ body = f'''<header><div class="wrap bar">{logo.replace('index.html','')}<button 
 <ul aria-label="What I do" class="role-slider"><li>Full-Stack Engineer: Web &amp; Mobile Products</li><li>AI-Powered SaaS, Built to Scale</li><li>Business Automation That Cuts Manual Work</li><li>End-to-End Digital Transformation</li><li>Management Systems &amp; Multi-Tenant SaaS</li><li>Cloud Architecture &amp; AWS Operations</li><li>MLOps Architect: From Model to Production</li></ul>
 <p>I build websites, SaaS products and mobile apps with React, Node.js and ASP.NET Core. I also work with Python, AI and MLOps.</p>
 <div class="actions"><a class="btn" href="#projects">Explore projects {icon('arrow-right')}</a><a class="btn outline" href="#contact">Let’s talk {arrow}</a></div><div class="quick">{cv}<a href="#skills">Skills &amp; credentials ↓</a></div></div>
-<div class="art"><img class="earth" src="media/globe.webp" alt=""><svg aria-hidden="true" viewBox="0 0 600 540"><g fill="none" stroke="#ffcf52" stroke-width="1.6"><path d="M60 327Q81 20 510 221T60 327 M104 120Q380 14 533 355T104 120"/><ellipse cx="301" cy="286" rx="317" ry="93" transform="rotate(-32 301 286)"/></g><g fill="#ffd043" stroke="white" stroke-width="3"><circle cx="104" cy="120" r="7"/><circle cx="510" cy="221" r="6"/><circle cx="60" cy="327" r="7"/><circle cx="533" cy="355" r="8"/></g></svg>
-<img class="portrait" src="media/illustration.webp" alt="Illustrated portrait of Usama Khan, full-stack developer" fetchpriority="high">
+<div class="art"><img class="earth" src="media/globe-640.webp" srcset="media/globe-640.webp 640w, media/globe.webp 1200w" sizes="(max-width: 980px) 300px, 570px" decoding="async" alt=""><svg aria-hidden="true" viewBox="0 0 600 540"><g fill="none" stroke="#ffcf52" stroke-width="1.6"><path d="M60 327Q81 20 510 221T60 327 M104 120Q380 14 533 355T104 120"/><ellipse cx="301" cy="286" rx="317" ry="93" transform="rotate(-32 301 286)"/></g><g fill="#ffd043" stroke="white" stroke-width="3"><circle cx="104" cy="120" r="7"/><circle cx="510" cy="221" r="6"/><circle cx="60" cy="327" r="7"/><circle cx="533" cy="355" r="8"/></g></svg>
+<img class="portrait" src="media/illustration-520.webp" srcset="media/illustration-520.webp 520w, media/illustration.webp 880w" sizes="(max-width: 980px) 250px, 480px" alt="Illustrated portrait of Usama Khan, full-stack developer" fetchpriority="high">
 <div class="badge years">{icon('code-xml')}<div>10+ years<small>Experience</small></div></div><div class="badge remote">{icon('globe')}<div>Worldwide<small>Remote work</small></div></div><a class="badge stack" href="#skills">{icon("layers")}<div>AI &amp; cloud<small>Python · AWS</small></div></a></div></div>
 <svg class="wave" preserveAspectRatio="none" viewBox="0 0 1440 120" aria-hidden="true"><path fill="#ffbe20" d="M250 121Q1050 112 1440 0V120Z"/><path fill="white" d="M0 120Q1090 123 1440 42V120Z"/></svg></section>
 <section class="wrap block" id="services"><h2>My services</h2><div class="grid">{service_cards}</div></section>
@@ -139,7 +153,7 @@ body = f'''<header><div class="wrap bar">{logo.replace('index.html','')}<button 
 <section id="experience"><h2>Experience</h2>{timeline}</section>
 <section class="wrap block" id="skills"><h2>Engineering &amp; skills</h2><div class="skills">{skills}</div></section>
 <section class="tint world"><div class="wrap block"><h2>Working together worldwide</h2><p>I’m open to remote projects across time zones. We’ll agree on a first milestone, share progress in writing and schedule demos when our hours overlap. At handover, we’ll review the code, deployment and any support you need.</p><strong>Languages: English, Arabic and Urdu</strong></div></section>
-<div class="wrap block split"><section id="faqs"><h2>Frequently asked questions</h2>{faq}</section><section class="dark" id="contact"><small>Start a project</small><h2>What would you like to build?</h2><p>Hiring for a role? Send the job description, team location and expected start date. For a project, share your goals and timeline.</p><p><a href="tel:+966510451995">+966 510 451995</a></p><a class="btn gold" href="mailto:{mail}">{mail} {arrow}</a><div class="profile"><a href="https://www.linkedin.com/in/usama-khan-ai-mlops">LinkedIn: usama-khan-ai-mlops ↗</a><span>Khobar, Saudi Arabia</span><span>Available for remote work worldwide</span></div></section></div></main>
+<div class="wrap block split"><section id="faqs"><h2>Frequently asked questions</h2>{faq}</section><section class="dark" id="contact"><small>Start a project</small><h2>What would you like to build?</h2><p>Hiring for a role? Send the job description, team location and expected start date. For a project, share your goals and timeline.</p><ul class="contact-list"><li><a href="tel:+966510451995">{soc("phone")}+966 510 451995</a></li><li><a href="mailto:{mail}">{soc("mail")}{mail}</a></li><li><span>{soc("pin")}Khobar, Saudi Arabia</span></li><li><span>{soc("globe")}Available for remote work worldwide</span></li></ul><a class="btn gold" href="mailto:{mail}">Email me {arrow}</a><div class="social">{"".join(f'<a href="{u}" aria-label="{n}" rel="me noopener" target="_blank">{soc(k)}</a>' for k,n,u in SOCIALS)}</div></section></div></main>
 <nav class="bottom-nav" aria-label="App navigation">
 <a href="#home" data-tab="home"><img src="media/globe.svg" alt="" width="20" height="20"><span>Home</span></a>
 <a href="#services" data-tab="services"><img src="media/panels-top-left.svg" alt="" width="20" height="20"><span>Services</span></a>
@@ -147,12 +161,12 @@ body = f'''<header><div class="wrap bar">{logo.replace('index.html','')}<button 
 <a href="#experience" data-tab="experience"><img src="media/gauge.svg" alt="" width="20" height="20"><span>Work</span></a>
 <a href="#contact" data-tab="contact"><span class="tab-icon">✉</span><span>Contact</span></a>
 </nav>
-<footer class="dark"><div class="wrap">{logo.replace('index.html','')}<nav aria-label="Footer">{nav}</nav><div class="actions"><a href="groupskope.html">SaaS development</a><a href="salvo-1968.html">Mobile development</a><a href="digital-dj-tips.html">Payments</a><a href="https://www.linkedin.com/in/usama-khan-ai-mlops">LinkedIn ↗</a>{cv}</div><p>© 2026 Usama Khan</p></div></footer>'''
+<footer class="dark"><div class="wrap">{logo.replace('index.html','')}<nav aria-label="Footer">{nav}</nav><div class="actions"><a href="groupskope.html">SaaS development</a><a href="salvo-1968.html">Mobile development</a><a href="digital-dj-tips.html">Payments</a>{cv}</div><div class="social">{"".join(f'<a href="{u}" aria-label="{n}" rel="me noopener" target="_blank">{soc(k)}</a>' for k,n,u in SOCIALS)}</div><p>© 2026 Usama Khan</p></div></footer>'''
 profile = {'@type':'Person','name':'Usama Khan','jobTitle':'Full Stack Developer','email':mail,
            'telephone':'+966510451995','knowsLanguage':['English','Urdu','Arabic'],
            'knowsAbout':['React','TypeScript','Node.js','ASP.NET Core','Python','MLOps','Kubernetes','SaaS'],
            'address':{'@type':'PostalAddress','addressLocality':'Khobar','addressCountry':'SA'},
-           'sameAs':['https://www.linkedin.com/in/usama-khan-ai-mlops'],
+           'sameAs':[u for _,_,u in SOCIALS],
            'alumniOf':{'@type':'CollegeOrUniversity','name':'NED University of Engineering & Technology'},
            'worksFor':{'@type':'Organization','name':'Fandaqah Information Technology'}}
 answers = [{'@type':'Question','name':question,'acceptedAnswer':{'@type':'Answer','text':BeautifulSoup(answer,'html.parser').get_text()}} for question,answer in questions]

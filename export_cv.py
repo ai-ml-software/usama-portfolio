@@ -1,5 +1,8 @@
 from playwright.sync_api import sync_playwright
-from build import source, projects, names, domains, escape, mail
+from build import source, projects, names, domains, escape, mail, soc, SOCIALS
+
+def ico(name):
+    return soc(name).replace('<svg ','<svg width="10" height="10" style="vertical-align:-1px;color:#064d37" ',1)
 
 def link(url, label):
     return f'<a href="{escape(url)}">{escape(label)}</a>'
@@ -38,7 +41,7 @@ header{color:#00654b;letter-spacing:1pt;font-weight:bold;font-size:9pt}b{font-si
 <section><header>USAMA KHAN &nbsp; / &nbsp; 03</header><h2>Courses &amp; certifications</h2><p>Select a title to open its credential or course page.</p><div class="columns">{courses}</div></section>
 <section><header>USAMA KHAN &nbsp; / &nbsp; 04</header><h2>Website portfolio</h2><p>Select a project name to visit the website. Some preview domains may no longer be available.</p><ul>{directory}</ul>
 <h2>Fandaqah · Hotel management</h2><p>Full Stack Developer · August 2023 – Present · Riyadh, Saudi Arabia</p><p>{' &nbsp; / &nbsp; '.join(link('https://'+domain,domain) for domain in domains[20:])}</p>
-<h2>Contact</h2><p>{link('mailto:'+mail,mail)} · {link('tel:+966510451995','+966 510 451995')}</p></section>'''
+<h2>Contact</h2><p>{ico('mail')} Email: {link('mailto:'+mail,mail)} · {ico('phone')} Phone: {link('tel:+966510451995','+966 510 451995')} · {ico('pin')} Khobar, Saudi Arabia</p><p>{' · '.join(ico(k)+' '+n+': '+link(u,u.replace('https://','').replace('www.','').rstrip('/')) for k,n,u in SOCIALS)}</p></section>'''
 with sync_playwright() as driver:
     browser = driver.chromium.launch(channel='chrome')
     page = browser.new_page()

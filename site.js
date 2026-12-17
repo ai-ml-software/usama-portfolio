@@ -183,3 +183,21 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   };
   tick();
 }
+
+// Bottom tab bar active state (mobile app feel)
+const bottomNav = document.querySelector('.bottom-nav');
+if (bottomNav) {
+  const tabs = [...bottomNav.querySelectorAll('a')];
+  const sections = tabs.map(t => document.querySelector(t.getAttribute('href'))).filter(Boolean);
+  function updateTab() {
+    let current = sections[0];
+    const y = window.scrollY + 120;
+    for (const s of sections) {
+      if (s.offsetTop <= y) current = s;
+    }
+    tabs.forEach(t => t.classList.toggle('active', t.getAttribute('href') === '#' + current.id));
+  }
+  window.addEventListener('scroll', updateTab, {passive: true});
+  updateTab();
+  tabs.forEach(t => t.addEventListener('click', () => setTimeout(updateTab, 400)));
+}

@@ -140,6 +140,13 @@ body = f'''<header><div class="wrap bar">{logo.replace('index.html','')}<button 
 <section class="wrap block" id="skills"><h2>Engineering &amp; skills</h2><div class="skills">{skills}</div></section>
 <section class="tint world"><div class="wrap block"><h2>Working together worldwide</h2><p>I’m open to remote projects across time zones. We’ll agree on a first milestone, share progress in writing and schedule demos when our hours overlap. At handover, we’ll review the code, deployment and any support you need.</p><strong>Languages: English, Arabic and Urdu</strong></div></section>
 <div class="wrap block split"><section id="faqs"><h2>Frequently asked questions</h2>{faq}</section><section class="dark" id="contact"><small>Start a project</small><h2>What would you like to build?</h2><p>Hiring for a role? Send the job description, team location and expected start date. For a project, share your goals and timeline.</p><p><a href="tel:+966510451995">+966 510 451995</a></p><a class="btn gold" href="mailto:{mail}">{mail} {arrow}</a><div class="profile"><a href="https://www.linkedin.com/in/usama-khan-ai-mlops">LinkedIn: usama-khan-ai-mlops ↗</a><span>Khobar, Saudi Arabia</span><span>Available for remote work worldwide</span></div></section></div></main>
+<nav class="bottom-nav" aria-label="App navigation">
+<a href="#home" data-tab="home"><img src="media/globe.svg" alt="" width="20" height="20"><span>Home</span></a>
+<a href="#services" data-tab="services"><img src="media/panels-top-left.svg" alt="" width="20" height="20"><span>Services</span></a>
+<a href="#projects" data-tab="projects"><img src="media/layers.svg" alt="" width="20" height="20"><span>Projects</span></a>
+<a href="#experience" data-tab="experience"><img src="media/gauge.svg" alt="" width="20" height="20"><span>Work</span></a>
+<a href="#contact" data-tab="contact"><span class="tab-icon">✉</span><span>Contact</span></a>
+</nav>
 <footer class="dark"><div class="wrap">{logo.replace('index.html','')}<nav aria-label="Footer">{nav}</nav><div class="actions"><a href="groupskope.html">SaaS development</a><a href="salvo-1968.html">Mobile development</a><a href="digital-dj-tips.html">Payments</a><a href="https://www.linkedin.com/in/usama-khan-ai-mlops">LinkedIn ↗</a>{cv}</div><p>© 2026 Usama Khan</p></div></footer>'''
 profile = {'@type':'Person','name':'Usama Khan','jobTitle':'Full Stack Developer','email':mail,
            'telephone':'+966510451995','knowsLanguage':['English','Urdu','Arabic'],

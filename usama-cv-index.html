@@ -92,15 +92,24 @@ nav.breadcrumb span{margin:0 .35rem}
 .toc a:hover{background:rgba(7,77,43,.2)}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding-bottom:1rem}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
-body.dark{--bg:#0f172a;--card:#111827;--text:#f8fafc;--muted:#c7d2fe;--border:#1f2937;background:radial-gradient(circle at top,#0a2a1f,#071a13)}
-body.dark .card,body.dark .seo-bar{border-color:rgba(147,197,253,.2);box-shadow:0 20px 50px rgba(0,0,0,.5)}
-body.dark .skill-card{border-color:rgba(147,197,253,.3)}
-body.dark .accordion button{background:rgba(99,102,241,.2);color:#e0e7ff}
-body.dark .panel{background:rgba(17,24,39,.9)}
+.cv-contact{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:.5rem 1.25rem;font-size:.92rem}
+.cv-contact li{display:flex;align-items:center;gap:.55rem;min-width:0}.cv-contact span{overflow-wrap:anywhere}
+.cv-contact .ci{flex:none;color:var(--primary)}.cv-contact a{color:var(--primary-dark);font-weight:600}
+.cv-contact a:hover,.cv-contact a:focus-visible{text-decoration:underline}
+body.dark{--bg:#071a13;--card:#0f241b;--primary:#3dd6a3;--primary-dark:#7ee8c2;--text:#e8f3ee;--muted:#a8c4b9;--border:#24473a;background:radial-gradient(circle at top,#0a2a1f,#071a13);color:var(--text)}
+body.dark .card,body.dark .seo-bar{background:var(--card);border-color:var(--border);box-shadow:0 20px 50px rgba(0,0,0,.5)}
+body.dark .skill-card{background:#132e23;border-color:var(--border)}
+body.dark .badge{background:rgba(61,214,163,.14)}
+body.dark .accordion button,body.dark .toc a{background:rgba(61,214,163,.12);color:var(--primary-dark)}
+body.dark .panel{background:#0c1f17}
+body.dark a{color:var(--primary-dark)}
 body.dark .score-pill.green{background:#064e3b;color:#6ee7b7}
 body.dark .score-pill.yellow{background:#78350f;color:#fcd34d}
 body.dark .score-pill.blue{background:#1e3a5f;color:#93c5fd}
-body.dark .toc a{background:rgba(99,102,241,.2);color:#c7d2fe}
+.toggle-theme{font:inherit;font-weight:700;font-size:.9rem;padding:.55rem 1rem;border-radius:999px;border:1px solid var(--primary);background:transparent;color:var(--primary);cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1),background-color .2s,color .2s}
+.toggle-theme:hover{background:var(--primary);color:var(--card)}
+.toggle-theme:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.toggle-theme:active{transform:scale(.95)}
 </style>
 <script type="application/ld+json">
 {
@@ -130,7 +139,7 @@ body.dark .toc a{background:rgba(99,102,241,.2);color:#c7d2fe}
     {"@type":"EducationalOccupationalCredential","credentialCategory":"certificate","name":"C++ Programming Professional Certificate – OpenEDG"},
     {"@type":"EducationalOccupationalCredential","credentialCategory":"certificate","name":"GitHub Professional Certificate – LinkedIn"}
   ],
-  "sameAs": []
+  "sameAs":["https://www.linkedin.com/in/usama-khan-ai-mlops", "https://github.com/ai-ml-software", "https://www.facebook.com/685usamakhan", "https://www.instagram.com/685usamakhan/"]
 }
 </script>
 <script type="application/ld+json">
@@ -238,11 +247,19 @@ body.dark .toc a{background:rgba(99,102,241,.2);color:#c7d2fe}
       <span class="badge">💼 10+ Years Experience</span>
       <span class="badge">🏦 Fintech &amp; Banking Specialist</span>
       <span class="badge">🎯 Certified in AI, Data Science &amp; Cybersecurity</span>
-      <span class="badge">🤝 <span itemprop="telephone">+966-510-451995</span> · <span itemprop="email">kosama685@gmail.com</span> · <a href="https://www.linkedin.com/in/usama-khan-ai-mlops">LinkedIn</a></span>
+      </div>
+    <ul class="cv-contact" aria-label="Contact details">
+      <li><svg class="ci" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>Phone: <a href="tel:+966510451995" itemprop="telephone">+966 510 451995</a></span></li>
+      <li><svg class="ci" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><span>Email: <a href="mailto:kosama685@gmail.com" itemprop="email">kosama685@gmail.com</a></span></li>
+      <li><svg class="ci" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Location: Khobar, Saudi Arabia (remote worldwide)</span></li>
+      <li><svg class="ci" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span>LinkedIn: <a href="https://www.linkedin.com/in/usama-khan-ai-mlops" rel="me">linkedin.com/in/usama-khan-ai-mlops</a></span></li>
+      <li><svg class="ci" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22"/></svg><span>GitHub: <a href="https://github.com/ai-ml-software" rel="me">github.com/ai-ml-software</a></span></li>
+      <li><svg class="ci" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg><span>Facebook: <a href="https://www.facebook.com/685usamakhan" rel="me">facebook.com/685usamakhan</a></span></li>
+      <li><svg class="ci" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span>Instagram: <a href="https://www.instagram.com/685usamakhan/" rel="me">instagram.com/685usamakhan</a></span></li>
+    </ul>
+    <div style="margin-top:1rem;display:flex;gap:.75rem;flex-wrap:wrap">
+      <button type="button" class="toggle-theme" id="themeToggle" aria-pressed="false">🌙 Dark mode</button>
     </div>
-    <!-- <div style="margin-top:1rem;display:flex;gap:.75rem;flex-wrap:wrap">
-      <button class="toggle-theme" id="themeToggle" aria-label="Toggle dark mode">🌗 Toggle Dark Mode</button>
-    </div> -->
   </section>
 
   <div class="cv-layout">
@@ -484,7 +501,10 @@ body.dark .toc a{background:rgba(99,102,241,.2);color:#c7d2fe}
 <script>
 const themeToggle=document.getElementById("themeToggle");
 if(themeToggle){
-  themeToggle.addEventListener("click",()=>document.body.classList.toggle("dark"));
+  const setDark=on=>{document.body.classList.toggle("dark",on);themeToggle.setAttribute("aria-pressed",String(on));themeToggle.textContent=on?"☀️ Light mode":"🌙 Dark mode";try{localStorage.setItem("cv-theme",on?"dark":"light")}catch(e){}};
+  let saved=null;try{saved=localStorage.getItem("cv-theme")}catch(e){}
+  setDark(saved?saved==="dark":matchMedia("(prefers-color-scheme: dark)").matches);
+  themeToggle.addEventListener("click",()=>setDark(!document.body.classList.contains("dark")));
 }
 
 document.querySelectorAll(".accordion button").forEach(btn=>{
@@ -499,6 +519,7 @@ document.querySelectorAll(".accordion button").forEach(btn=>{
 });
 
 (function runSEOAudit(){
+  if(!document.getElementById("seoChecklist")||!document.getElementById("seoDetails"))return;
   const checks=[];
   const pass=(label,detail)=>checks.push({ok:true,label,detail});
   const fail=(label,detail)=>checks.push({ok:false,label,detail});

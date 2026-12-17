@@ -1,4 +1,5 @@
 from pathlib import Path
+import os
 from html import escape
 import json
 
@@ -76,7 +77,16 @@ service_cards = ''
 for symbol,label,copy,target in services:
     link = projects[target][0]+'.html' if target is not None else '#experience'
     service_cards += f'<a class="service" href="{link}"><i>{icon(symbol)}</i><div><h3>{escape(label)}</h3><p>{copy}</p><strong>{escape(projects[target][1]) if target is not None else "See experience"} ↗</strong></div></a>\n'
-directory = ''.join(f'<a href="https://{domain}">{escape(label)} {arrow}</a>\n' for label,domain in zip(names,domains))
+directory_items = ''
+for label,domain in zip(names,domains):
+    key = domain.replace('.','-').replace('/','-')
+    thumb_path = f'media/shots/{key}-thumb.webp'
+    if os.path.exists(thumb_path):
+        thumb = f'<img loading="lazy" src="{thumb_path}" alt="{escape(label)} website screenshot" width="320" height="200">'
+    else:
+        thumb = f'<span class="thumb-placeholder">{escape(label[:1])}</span>'
+    directory_items += f'<a class="site-card" href="https://{domain}"><div class="thumb">{thumb}</div><div class="site-meta"><span>{escape(label)}</span>{arrow}</div></a>'
+directory = directory_items
 source = BeautifulSoup(Path('usama-cv-index.html').read_text(encoding='utf8'), 'html.parser')
 timeline = ''
 for entry in source.select('.timeline-item'):

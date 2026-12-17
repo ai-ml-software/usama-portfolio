@@ -1,0 +1,143 @@
+from pathlib import Path
+from html import escape
+import json
+
+projects = [
+    ('groupskope', 'GroupSkope', 'SaaS', 'Founder', '2026–Present', 'groupskope.com', 'Customer support for WhatsApp groups', 'Support teams can follow conversations across WhatsApp groups in one dashboard and send an update to several groups at once.', 'I founded GroupSkope in 2026. The SaaS product focuses on customer support in WhatsApp groups.'),
+    ('kilburn-strode', 'Kilburn & Strode', 'Web', 'Frontend Developer', '2025–2026', 'kilburnstrode.com', 'Patent and trade mark services', 'Kilburn & Strode’s website helps visitors find patent and trade mark attorneys, explore areas of expertise and read industry commentary.', 'I worked on the frontend of Kilburn & Strode’s public website from 2025 to 2026.'),
+    ('buzzacott', 'Buzzacott', 'Web', 'Frontend Developer', '2025–2026', 'buzzacott.co.uk', 'An accountancy and advisory website', 'Buzzacott organizes its accountancy and advisory services by sector and topic. Businesses, individuals and not-for-profits can browse tax guidance and upcoming events.', 'I contributed to the public website as a frontend developer during the 2025–2026 engagement.'),
+    ('rollpay', 'Rollpay', 'SaaS', 'Lead Full-Stack Developer', '2024–Present', 'rollpayments.com', 'Software for martial arts academies', 'Martial arts academies use Rollpay to manage memberships, recurring payments and billing. The service also includes websites for schools.', 'I’ve led full-stack development for Rollpay since 2024, working across the application’s frontend and backend.'),
+    ('digital-dj-tips', 'Digital DJ Tips', 'SaaS', 'Frontend & Payments Developer', '2022–2023', 'digitaldjtips.com', 'Online DJ courses and paid access', 'DJs can browse training by skill level or equipment and choose between individual courses and an all-access membership.', 'I worked on the Digital DJ Tips frontend and payment functionality from 2022 to 2023.'),
+    ('real-sociedad', 'Real Sociedad', 'Web', 'Full-Stack Developer', '2019–2022', 'realsociedad.eus', 'The football club’s official website', 'The club’s website brings together team news, fixtures and match information. Supporters can also find tickets and club services.', 'From 2019 to 2022, I worked on both the frontend and backend of Real Sociedad’s website.'),
+    ('salvo-1968', 'Salvo 1968', 'Mobile', 'Freelance Mobile App Developer', '2024–2025', 'apps.apple.com/gb/app/salvo-1968-official-app/id1664106530', 'Mobile ordering for wholesale food buyers', 'Wholesale buyers can search Salvo’s Italian food catalog, check allergen information and use saved lists or past orders to reorder supplies.', 'I worked as a freelance mobile app developer on Salvo 1968’s ordering app from 2024 to 2025.'),
+    ('cuddlynest', 'CuddlyNest', 'Web', 'Frontend Developer', '2022–2023', 'cuddlynest.com', 'Accommodation search for travelers', 'Travelers can search for stays by destination, dates and number of guests, then compare properties and offers.', 'I worked on the web frontend of CuddlyNest’s travel platform from 2022 to 2023.'),
+    ('jungle-island', 'Jungle Island Paintball', 'Full-Stack', 'Freelance', '2025 · Five months', 'jungle-island-frontend.vercel.app', 'Booking a paintball day online', 'The reservation site guides groups through date and package selection, booking options, customer details and payment.', 'I spent five months in 2025 working on the frontend and backend of Jungle Island Paintball’s booking site as a freelancer.'),
+]
+
+services = [
+('code-xml','Full-stack web development','Connect your website to the data it needs with custom interfaces, APIs and databases.',8),
+('layers','SaaS & product development','Take an idea to its first release, from user workflows to multi-tenant architecture.',0),
+('panels-top-left','Frontend & user experience','Make complex pages easier to navigate with responsive, accessible components.',1),
+('smartphone','Mobile app development','Bring repeat tasks like ordering to mobile with React Native or Flutter.',6),
+('shopping-cart','E-commerce & payments','Connect storefronts, checkout and payment gateways so customers can complete purchases.',4),
+('gauge','Performance & technical SEO','Find slow pages and indexing issues, then prioritize fixes and ongoing maintenance.',None)]
+
+domains = ['sudsonstone.com', 'ammechanicalinc.com', 'homemattersinteriors.com', 'dnlcontracting.com', 'www.shelbyelectric.net', 'stanthonysgvl.org', 'pfservicellc.com', 'pickensveterans.org', 'firepitranch.com', 'scupstatefoundation.org', 'k9doodiepatrol.com', 'rubyridgeretrievers.com', 'epoclabs.com', '864legendsgym.com', 'whky2o2cnl.wpdns.site', 'z0n5x0t5vu.wpdns.site', 'palmettofrontline.org', 'iiuctqfw1g.wpdns.site', 'coxbrosllc.com', 'houstonsolarandsecurityfilm.com', 'app.fandaqah.com/home/login', 'fandaqah.com', 'vt.fandaqah.com', 'dyafa.com']
+names = 'Suds on Stone|AM Mechanical|Home Matters Interiors|DNL Contracting|Shelby Electric|St. Anthony’s Greenville|Paralegal Freelance Services|Pickens Veterans|Fire Pit Ranch|Upstate Education & Opportunity Foundation|K9 Doodie Patrol|Ruby Ridge Retrievers|Epoc Labs|864 Legends Gym|WordPress preview · WHKY (preview unavailable)|WordPress preview · Z0N5 (preview unavailable)|Palmetto Front Line Foundation|WordPress preview · IIUC (preview unavailable)|Cox Bros Roofing|Houston Solar & Security Film'.split('|')
+from bs4 import BeautifulSoup
+
+
+
+
+
+
+
+def icon(name):
+    return f'<img class="icon" src="media/{name}.svg" alt="" width="22" height="22">'
+
+arrow = icon('arrow-up-right')
+logo = '<a class="logo" href="index.html#home"><b>&lt;/&gt;</b> Usama<span>.</span></a>'
+cv = '<a class="btn outline" download href="Usama-Khan-CV.pdf">Download CV (PDF) '+icon('download')+'</a>' 
+nav = ''.join(f'<a href="#{label.lower()}">{label}</a>' for label in ['Home','Services','Projects','Experience','About','FAQs','Contact'])
+mail = 'kosama685@gmail.com'
+SITE = 'https://your-domain.com'  # replace with final public domain
+
+def page(title,description,body,schema,path=''):
+    return f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title><meta name="description" content="{escape(description)}">
+<meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}">
+<meta property="og:type" content="website"><meta property="og:image" content="{SITE}/media/illustration.webp"><meta property="og:url" content="{SITE}/{path}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(title)}"><meta name="twitter:description" content="{escape(description)}"><meta name="twitter:image" content="{SITE}/media/illustration.webp">
+<link rel="canonical" href="{SITE}/{path}">
+<link rel="preload" as="font" href="media/manrope.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><script defer src="site.js"></script>
+<script type="application/ld+json">{json.dumps({'@context':'https://schema.org',**schema},ensure_ascii=False)}</script></head>
+<body id="home"><a class="skip" href="#main">Skip to content</a>{body}</body></html>'''
+
+cards = ''
+for index,(slug,name,kind,role,dates,domain,summary,context,work) in enumerate(projects):
+    name,role = escape(name),escape(role)
+    preview = f'<img loading="lazy" src="media/work{index}.webp" width="1366" height="840" alt="{name} — {summary}">'
+    cards += f'<a class="project" data-kind="{kind}" href="{slug}.html"><div>{preview}</div><small>{kind} · {dates}</small><h3>{name} {arrow}</h3><p>{role}</p></a>\n'
+    related = projects[[3,2,1,4,3,8,4,1,5][index]]
+    links = f'<a class="btn" href="https://{domain}">{"App Store" if index==6 else "Visit live site"} {arrow}</a>'
+    if index==6:
+        links += f'<a class="btn" href="https://play.google.com/store/apps/details?id=com.salvoapp">Google Play {arrow}</a>'
+    case = f'''<header><div class="wrap bar">{logo}<button class="theme-toggle" type="button" aria-label="Toggle color theme">Dark mode</button><a href="index.html#projects">← All projects</a></div></header>
+    <main id="main" class="case wrap"><small>{kind} / {dates}</small><h1>{name}</h1><strong>{role}</strong>
+    <h2>My contribution</h2><p>{escape(work)}</p>
+    <h2>Current product</h2><p>{escape(context)}</p><div class="actions">{links}</div>
+    <figure>{preview}<figcaption>{name} · {'Official App Store screenshots' if index==6 else 'Website screenshot'}</figcaption></figure>
+    <div class="actions"><a href="{related[0]}.html">Related: {escape(related[1])} ↗</a><a href="index.html#services">Services</a><a href="index.html#contact">Discuss a project →</a></div></main>'''
+    Path(slug+'.html').write_text(page(projects[index][1]+' | Usama Khan',summary+'. '+projects[index][3]+' · '+dates+'. '+context,case,{'@type':'Article','headline':projects[index][1]+' — '+summary,'author':{'@type':'Person','name':'Usama Khan'}}, path=slug+'.html'),encoding='utf8')
+
+service_cards = ''
+for symbol,label,copy,target in services:
+    link = projects[target][0]+'.html' if target is not None else '#experience'
+    service_cards += f'<a class="service" href="{link}"><i>{icon(symbol)}</i><div><h3>{escape(label)}</h3><p>{copy}</p><strong>{escape(projects[target][1]) if target is not None else "See experience"} ↗</strong></div></a>\n'
+directory = ''.join(f'<a href="https://{domain}">{escape(label)} {arrow}</a>\n' for label,domain in zip(names,domains))
+source = BeautifulSoup(Path('usama-cv-index.html').read_text(encoding='utf8'), 'html.parser')
+timeline = ''
+for entry in source.select('.timeline-item'):
+    title, company = entry.h3.get_text(' ',strip=True).split(' – ')
+    timeline += f'<article><small>{entry.h4.text}</small><h3>{title}</h3><strong>{company}</strong>{entry.ul}</article>'
+skills = ''.join(f'<div><h3>{escape(item.h4.text)}</h3><p>{escape(item.p.text)}</p></div>' for item in source.select('.skill-card'))
+certificates = ''
+for group in source.select('.accordion > div'):
+    heading = escape(group.button.contents[0].strip())
+    links = ''
+    for item in group.select('li'):
+        url = escape(item.a['href'])
+        label = escape(item.get_text(' ',strip=True).split(' – ')[0])
+        links += f'<li><a href="{url}">{label} ↗</a></li>'
+    certificates += f'<details><summary>{heading} ({len(group.select("li"))})</summary><ul>{links}</ul></details>' 
+questions = [
+('Which engineering roles fit your background?', 'My strongest fit is full-stack software engineering for SaaS, fintech and web products. I also work across frontend, backend, mobile and cloud delivery. See my <a href="#experience">employment history</a> or <a href="Usama-Khan-CV.pdf" download>download my PDF CV</a>.'),
+('What have you built with React and Node.js?', 'At Salsoft I developed Next.js applications and Node.js APIs. At Tekunity I led React and Vue work and optimized database queries. TypeScript is part of my <a href="#skills">frontend toolkit</a>.'),
+('Do you have experience with AI and MLOps?', 'My skills include Python, LLM applications and MLOps workflows. I’ve worked with AWS, Azure, Docker, Kubernetes and automated delivery. See my <a href="#certificates">AI and data science courses</a> and <a href="#experience">cloud experience</a>.'),
+('Have you worked on financial software?', 'Yes. My experience includes tenant isolation and access controls at Fandaqah, plus maintenance of core banking systems such as Unison, IRIS and T24 (Temenos) at HBL and Allied Bank. For payments work, see <a href="rollpay.html">Rollpay</a> and <a href="digital-dj-tips.html">Digital DJ Tips</a>.'),
+('Where are you based and which languages do you speak?', 'My professional bases are Riyadh and Karachi. I speak English and Urdu at native or bilingual level and Arabic at professional working level. <a href="#contact">Send your team’s time zone</a> to discuss overlap.'),
+('What kinds of projects do you take on?','I build business websites, SaaS products, mobile apps and online stores. I also join existing teams for frontend or backend work. See my <a href="#projects">featured projects</a>.'),
+('Do you work with international clients?','Yes. We can agree on shared hours for calls and use written updates for decisions that don’t need a meeting.'),
+('Can you improve my existing website?','Yes. Send the URL and tell me where visitors struggle. I can review mobile layouts, accessibility, slow pages and technical SEO before proposing changes.'),
+('How do we start a project?','<a href="#contact">Email me</a> your goals, audience, timeline and any existing designs. We’ll define the first deliverable and agree on scope and cost before development starts.'),
+('Which technology should I use?','It depends on what you already run and who will maintain it. Shopify can suit a standard store; a custom Laravel or Node.js API may suit specialized workflows. Compare my <a href="#services">development services</a>.'),
+('Can you provide ongoing maintenance?','Yes. We can agree on a schedule for updates, bug fixes and performance reviews, or plan a separate phase for new features.')]
+faq = ''.join(f'<details><summary>{question}</summary><p>{answer}</p></details>\n' for question,answer in questions)
+body = f'''<header><div class="wrap bar">{logo.replace('index.html','')}<button hidden id="toggle" aria-controls="menu" aria-expanded="false">Menu</button><nav id="menu" aria-label="Main">{nav}</nav><button class="theme-toggle" type="button" aria-label="Toggle color theme">Dark mode</button><a class="btn gold" href="#contact">Start a project {arrow}</a></div></header>
+<main id="main"><section class="hero"><div class="wrap intro"><div class="copy">
+<small class="availability">Available for worldwide projects</small>
+<h1>Hi, I’m <em>Usama Khan.</em><br>Full-Stack<br><span>Developer.</span></h1>
+<ul aria-label="What I do" class="role-slider"><li>Full-Stack Web &amp; Mobile Developer</li><li>AI-Powered SaaS Solutions</li><li>Intelligent Business Automation</li><li>End-to-End Digital Transformation</li><li>Enterprise Management Systems</li><li>Cloud Infrastructure &amp; AWS Support</li><li>MLOps &amp; AI Engineering</li></ul>
+<p>I build websites, SaaS products and mobile apps with React, Node.js and ASP.NET Core. I also work with Python, AI and MLOps.</p>
+<div class="actions"><a class="btn" href="#projects">Explore projects {icon('arrow-right')}</a><a class="btn outline" href="#contact">Let’s talk {arrow}</a></div><div class="quick">{cv}<a href="#skills">Skills &amp; credentials ↓</a></div></div>
+<div class="art"><img class="earth" src="media/globe.webp" alt=""><svg aria-hidden="true" viewBox="0 0 600 540"><g fill="none" stroke="#ffcf52" stroke-width="1.6"><path d="M60 327Q81 20 510 221T60 327 M104 120Q380 14 533 355T104 120"/><ellipse cx="301" cy="286" rx="317" ry="93" transform="rotate(-32 301 286)"/></g><g fill="#ffd043" stroke="white" stroke-width="3"><circle cx="104" cy="120" r="7"/><circle cx="510" cy="221" r="6"/><circle cx="60" cy="327" r="7"/><circle cx="533" cy="355" r="8"/></g></svg>
+<img class="portrait" src="media/illustration.webp" alt="Illustrated portrait of Usama Khan, full-stack developer" fetchpriority="high">
+<div class="badge years">{icon('code-xml')}<div>10+ years<small>Experience</small></div></div><div class="badge remote">{icon('globe')}<div>Worldwide<small>Remote work</small></div></div><a class="badge stack" href="#skills">{icon("layers")}<div>AI &amp; cloud<small>Python · AWS</small></div></a></div></div>
+<svg class="wave" preserveAspectRatio="none" viewBox="0 0 1440 120" aria-hidden="true"><path fill="#ffbe20" d="M250 121Q1050 112 1440 0V120Z"/><path fill="white" d="M0 120Q1090 123 1440 42V120Z"/></svg></section>
+<section class="wrap block" id="services"><h2>My services</h2><div class="grid">{service_cards}</div></section>
+<section class="tint" id="projects"><div class="wrap block"><h2>Featured projects</h2><div class="filters" hidden>{''.join(f'<button aria-pressed="{str(kind=="All").lower()}">{kind}</button>' for kind in ['All','SaaS','Web','Mobile','Full-Stack'])}</div><div class="grid">{cards}</div></div></section>
+<section class="wrap block"><h2>Website portfolio</h2><div id="directory">{directory}</div><button hidden class="btn" id="more" aria-controls="directory">Load more websites</button></section>
+<section class="dark"><div class="wrap split block"><div><small>Hotel management system</small><h2>Fandaqah</h2><p>As a Full Stack Developer at Fandaqah Information Technology, I work on web and mobile software for hospitality. The hotel management system supports hotels and serviced apartments.</p></div><div class="domains">{''.join(f'<a href="https://{domain}">{domain} ↗</a>' for domain in domains[20:])}</div></div></section>
+<div class="wrap split block"><section id="about"><small>Riyadh &amp; Karachi · Remote worldwide</small><h2>I’m Usama Khan.</h2><p>I’m a full-stack developer and AI/ML engineer with 10+ years of professional experience across software delivery and banking. I work with product teams from the first interface to deployment and monitoring.</p><p>At HBL and Allied Bank I maintained fintech and core-banking software such as Unison, IRIS and T24 (Temenos), and saw how much clarity matters when a customer has a question about a transaction. Today I bring that hands-on banking-systems experience to <a href="rollpay.html">payment software</a> and multi-tenant applications where access and data boundaries matter.</p>{cv}<p><a href="usama-cv-index.html">Read my full CV and cover letter →</a></p>
+<h3>Education</h3><p>Bachelor of Software Engineering · 2014<br>NED University of Engineering &amp; Technology, Karachi</p><p>2012–2014 · Intermediate Science (Pre-Engineering)<br>2010–2011 · Matriculation (Computer Science)</p><h3>Languages</h3><p>English and Urdu · Native / bilingual<br>Arabic · Professional working proficiency</p><a href="#certificates">Explore my courses and certifications ↓</a></section>
+
+
+<section id="experience"><h2>Experience</h2>{timeline}</section></div>
+<section class="wrap block" id="skills"><h2>Engineering &amp; skills</h2><div class="skills">{skills}</div></section>
+<section class="wrap block" id="certificates"><h2>Courses &amp; certifications</h2><p>Explore my training by topic. Each title links to the supplied credential or course page.</p><div class="credentials">{certificates}</div></section>
+<section class="tint world"><div class="wrap block"><h2>Working together worldwide</h2><p>I’m open to remote projects across time zones. We’ll agree on a first milestone, share progress in writing and schedule demos when our hours overlap. At handover, we’ll review the code, deployment and any support you need.</p><strong>Languages: English, Arabic and Urdu</strong></div></section>
+<div class="wrap block split"><section id="faqs"><h2>Frequently asked questions</h2>{faq}</section><section class="dark" id="contact"><small>Start a project</small><h2>What would you like to build?</h2><p>Hiring for a role? Send the job description, team location and expected start date. For a project, share your goals and timeline.</p><p><a href="tel:+966510451995">+966 510 451995</a></p><a class="btn gold" href="mailto:{mail}">{mail} {arrow}</a><div class="profile"><a href="https://www.linkedin.com/in/usama-khan-ai-mlops">LinkedIn: usama-khan-ai-mlops ↗</a><span>Khobar, Saudi Arabia</span><span>Available for remote work worldwide</span></div></section></div></main>
+<footer class="dark"><div class="wrap">{logo.replace('index.html','')}<nav aria-label="Footer">{nav}</nav><div class="actions"><a href="groupskope.html">SaaS development</a><a href="salvo-1968.html">Mobile development</a><a href="digital-dj-tips.html">Payments</a><a href="https://www.linkedin.com/in/usama-khan-ai-mlops">LinkedIn ↗</a>{cv}</div><p>© 2026 Usama Khan</p></div></footer>'''
+profile = {'@type':'Person','name':'Usama Khan','jobTitle':'Full Stack Developer','email':mail,
+           'telephone':'+966510451995','knowsLanguage':['English','Urdu','Arabic'],
+           'knowsAbout':['React','TypeScript','Node.js','ASP.NET Core','Python','MLOps','Kubernetes','SaaS'],
+           'address':{'@type':'PostalAddress','addressLocality':'Khobar','addressCountry':'SA'},
+           'sameAs':['https://www.linkedin.com/in/usama-khan-ai-mlops'],
+           'alumniOf':{'@type':'CollegeOrUniversity','name':'NED University of Engineering & Technology'},
+           'worksFor':{'@type':'Organization','name':'Fandaqah Information Technology'}}
+answers = [{'@type':'Question','name':question,'acceptedAnswer':{'@type':'Answer','text':BeautifulSoup(answer,'html.parser').get_text()}} for question,answer in questions]
+Path('index.html').write_text(page('Usama Khan | Full Stack Developer & MLOps Engineer | Riyadh',
+    'Usama Khan builds SaaS, fintech and mobile products with React, Node.js and ASP.NET Core. Review projects, AI and cloud skills, credentials and PDF CV.',
+    body,{'@graph':[profile,{'@type':'FAQPage','mainEntity':answers}]}, path=''), encoding='utf8')

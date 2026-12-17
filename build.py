@@ -38,7 +38,7 @@ def icon(name):
 arrow = icon('arrow-up-right')
 logo = '<a class="logo" href="index.html#home"><b>&lt;/&gt;</b> Usama<span>.</span></a>'
 cv = '<a class="btn outline" download href="Usama-Khan-CV.pdf">Download CV (PDF) '+icon('download')+'</a>' 
-nav = ''.join(f'<a href="#{label.lower()}">{label}</a>' for label in ['Home','Services','Projects','Experience','About','FAQs','Contact'])
+nav = ''.join(f'<a href="#{label.lower()}">{label}</a>' for label in ['Home','Services','Projects','About','Experience','FAQs','Contact'])
 mail = 'kosama685@gmail.com'
 SITE = 'https://your-domain.com'  # replace with final public domain
 
@@ -124,9 +124,10 @@ body = f'''<header><div class="wrap bar">{logo.replace('index.html','')}<button 
 <h3>Education</h3><p>Bachelor of Software Engineering · 2014<br>NED University of Engineering &amp; Technology, Karachi</p><p>2012–2014 · Intermediate Science (Pre-Engineering)<br>2010–2011 · Matriculation (Computer Science)</p><h3>Languages</h3><p>English and Urdu · Native / bilingual<br>Arabic · Professional working proficiency</p><a href="#certificates">Explore my courses and certifications ↓</a></section>
 
 
-<section id="experience"><h2>Experience</h2>{timeline}</section></div>
-<section class="wrap block" id="skills"><h2>Engineering &amp; skills</h2><div class="skills">{skills}</div></section>
+</div>
 <section class="wrap block" id="certificates"><h2>Courses &amp; certifications</h2><p>Explore my training by topic. Each title links to the supplied credential or course page.</p><div class="credentials">{certificates}</div></section>
+<section id="experience"><h2>Experience</h2>{timeline}</section>
+<section class="wrap block" id="skills"><h2>Engineering &amp; skills</h2><div class="skills">{skills}</div></section>
 <section class="tint world"><div class="wrap block"><h2>Working together worldwide</h2><p>I’m open to remote projects across time zones. We’ll agree on a first milestone, share progress in writing and schedule demos when our hours overlap. At handover, we’ll review the code, deployment and any support you need.</p><strong>Languages: English, Arabic and Urdu</strong></div></section>
 <div class="wrap block split"><section id="faqs"><h2>Frequently asked questions</h2>{faq}</section><section class="dark" id="contact"><small>Start a project</small><h2>What would you like to build?</h2><p>Hiring for a role? Send the job description, team location and expected start date. For a project, share your goals and timeline.</p><p><a href="tel:+966510451995">+966 510 451995</a></p><a class="btn gold" href="mailto:{mail}">{mail} {arrow}</a><div class="profile"><a href="https://www.linkedin.com/in/usama-khan-ai-mlops">LinkedIn: usama-khan-ai-mlops ↗</a><span>Khobar, Saudi Arabia</span><span>Available for remote work worldwide</span></div></section></div></main>
 <footer class="dark"><div class="wrap">{logo.replace('index.html','')}<nav aria-label="Footer">{nav}</nav><div class="actions"><a href="groupskope.html">SaaS development</a><a href="salvo-1968.html">Mobile development</a><a href="digital-dj-tips.html">Payments</a><a href="https://www.linkedin.com/in/usama-khan-ai-mlops">LinkedIn ↗</a>{cv}</div><p>© 2026 Usama Khan</p></div></footer>'''

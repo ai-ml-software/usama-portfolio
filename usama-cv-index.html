@@ -161,8 +161,31 @@ body.dark .toc a{background:rgba(99,102,241,.2);color:#c7d2fe}
   ]
 }
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<style>
+.book-cover{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:linear-gradient(135deg,#3c3f91,#5c6ac4);color:#fff;perspective:1200px;transform-style:preserve-3d;transform-origin:left center}
+.book-cover.open{pointer-events:none}
+.book-cover .cover-inner{transform-style:preserve-3d;text-align:center;padding:2rem}
+.book-cover h1{font-size:clamp(2.4rem,6vw,4rem);margin:0;letter-spacing:-.02em}
+.book-cover p{margin:.5rem 0 2rem;opacity:.85;font-size:1.1rem}
+.book-cover .open-btn{background:#f59e0b;color:#1f2a37;border:none;padding:14px 28px;border-radius:999px;font-weight:800;font-size:1rem;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.book-cover .open-btn:hover{transform:translateY(-2px)}
+.book-spine{position:fixed;left:0;top:0;bottom:0;width:18px;background:linear-gradient(90deg,#2a2d6e,#3c3f91);z-index:999;box-shadow:2px 0 12px rgba(0,0,0,.25)}
+.cv-download-fab{position:fixed;bottom:24px;right:24px;z-index:900;background:#5c6ac4;color:#fff;border:none;padding:14px 22px;border-radius:999px;font-weight:800;font-size:.95rem;cursor:pointer;box-shadow:0 12px 30px rgba(92,106,196,.4);display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.cv-download-fab:hover{transform:translateY(-3px);background:#3c3f91}
+@media(prefers-reduced-motion:reduce){.book-cover{display:none}.book-spine{display:none}}
+</style>
 </head>
-<body>
+<body><div class="book-spine" aria-hidden="true"></div>
+<div class="book-cover" id="bookCover" role="dialog" aria-label="CV cover">
+  <div class="cover-inner">
+    <h1>USAMA KHAN</h1>
+    <p>Full Stack Developer · MLOps &amp; AI/ML Engineer</p>
+    <button class="open-btn" id="openBook" type="button">Open CV</button>
+  </div>
+</div>
+<a class="cv-download-fab" download href="Usama-Khan-CV.pdf" aria-label="Download CV PDF">⬇ Download CV (PDF)</a>
+
 <a href="#main-content" class="sr-only">Skip to main content</a>
 
 <main id="main-content" role="main">
@@ -602,6 +625,25 @@ document.querySelectorAll(".accordion button").forEach(btn=>{
   document.getElementById("seoChecklist").innerHTML=checks.map(c=>`<div>${c.ok?"✅":"❌"} <strong>${c.label}</strong> — ${c.detail}</div>`).join("");
   setText("checkCount",passed);
   setText("checkTotal",total);
+})();
+</script>
+<script>
+(function(){
+  var cover=document.getElementById('bookCover');
+  var btn=document.getElementById('openBook');
+  function openBook(){
+    if(!cover || cover.dataset.opened) return;
+    cover.dataset.opened='1';
+    if(window.gsap){
+      gsap.to(cover,{duration:1.2,rotateY:-105,opacity:0,ease:'power3.inOut',transformOrigin:'left center',
+        onComplete:function(){ cover.style.display='none'; }});
+    } else {
+      cover.style.transform='rotateY(-105deg)'; cover.style.opacity='0';
+      setTimeout(function(){ cover.style.display='none'; }, 900);
+    }
+  }
+  if(btn) btn.addEventListener('click', openBook);
+  setTimeout(openBook, 1000);
 })();
 </script>
 </body>

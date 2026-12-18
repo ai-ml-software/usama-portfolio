@@ -110,7 +110,7 @@ source = BeautifulSoup(Path('usama-cv-index.html').read_text(encoding='utf8'), '
 timeline = ''
 for entry in source.select('.timeline-item'):
     title, company = entry.h3.get_text(' ',strip=True).split(' – ')
-    timeline += f'<article><small>{entry.h4.text}</small><h3>{title}</h3><strong>{company}</strong>{entry.ul}</article>'
+    timeline += f'<article><small class="exp-date">{entry.h4.text}</small><h3>{title}</h3><strong>{company}</strong>{entry.ul}</article>'
 skills = ''.join(f'<div><h3>{escape(item.h4.text)}</h3><p>{escape(item.p.text)}</p></div>' for item in source.select('.skill-card'))
 certificates = ''
 for group in source.select('.accordion > div'):
@@ -154,7 +154,7 @@ body = f'''<header><div class="wrap bar">{logo.replace('index.html','')}<button 
 
 </div>
 <section class="wrap block" id="certificates"><h2>Courses &amp; certifications</h2><p>Explore my training by topic. Each title links to the supplied credential or course page.</p><div class="credentials">{certificates}</div></section>
-<section id="experience"><h2>Experience</h2>{timeline}</section>
+<section class="tint" id="experience"><div class="wrap block"><h2>Experience</h2><div class="timeline">{timeline}</div></div></section>
 <section class="wrap block" id="skills"><h2>Engineering &amp; skills</h2><div class="skills">{skills}</div></section>
 <section class="tint world"><div class="wrap block"><h2>Working together worldwide</h2><p>I’m open to remote projects across time zones. We’ll agree on a first milestone, share progress in writing and schedule demos when our hours overlap. At handover, we’ll review the code, deployment and any support you need.</p><strong>Languages: English, Arabic and Urdu</strong></div></section>
 <div class="wrap block split"><section id="faqs"><h2>Frequently asked questions</h2>{faq}</section><section class="dark" id="contact"><small>Start a project</small><h2>What would you like to build?</h2><p>Hiring for a role? Send the job description, team location and expected start date. For a project, share your goals and timeline.</p><ul class="contact-list"><li><a href="tel:+966510451995">{soc("phone")}+966 510 451995</a></li><li><a href="mailto:{mail}">{soc("mail")}{mail}</a></li><li><span>{soc("pin")}Khobar, Saudi Arabia</span></li><li><span>{soc("globe")}Available for remote work worldwide</span></li></ul><a class="btn gold" href="mailto:{mail}">Email me {arrow}</a><div class="social">{"".join(f'<a href="{u}" aria-label="{n}" rel="me noopener" target="_blank">{soc(k)}</a>' for k,n,u in SOCIALS)}</div></section></div></main>
@@ -163,7 +163,7 @@ body = f'''<header><div class="wrap bar">{logo.replace('index.html','')}<button 
 <a href="#services" data-tab="services"><img src="media/panels-top-left.svg" alt="" width="20" height="20"><span>Services</span></a>
 <a href="#projects" data-tab="projects"><img src="media/layers.svg" alt="" width="20" height="20"><span>Projects</span></a>
 <a href="#experience" data-tab="experience"><img src="media/gauge.svg" alt="" width="20" height="20"><span>Work</span></a>
-<a href="#contact" data-tab="contact"><span class="tab-icon">✉</span><span>Contact</span></a>
+<a href="#contact" data-tab="contact"><span class="tab-icon"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span><span>Contact</span></a>
 </nav>
 <footer class="dark"><div class="wrap">{logo.replace('index.html','')}<nav aria-label="Footer">{nav}</nav><div class="actions"><a href="groupskope.html">SaaS development</a><a href="salvo-1968.html">Mobile development</a><a href="digital-dj-tips.html">Payments</a>{cv}</div><div class="social">{"".join(f'<a href="{u}" aria-label="{n}" rel="me noopener" target="_blank">{soc(k)}</a>' for k,n,u in SOCIALS)}</div><p>© 2026 Usama Khan</p></div></footer>'''
 profile = {'@type':'Person','name':'Usama Khan','jobTitle':'Full Stack Developer','email':mail,

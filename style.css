@@ -76,7 +76,7 @@ h3{font-size:21px;line-height:1.23;letter-spacing:-.035em}.grid p,article p{font
 .filters{justify-content:center;margin:0 0 32px;gap:8px}button:hover,[aria-pressed=true]{background:var(--green);color:white}
 .project{background:white;padding:0 0 20px;overflow:hidden}.project>div{overflow:hidden;margin-bottom:20px;background:#edf4ef}
 .project img:not(.icon),figure img{display:block;width:100%;height:auto;transition:transform .5s}.project:hover div img{transform:scale(1.045)}
-.project :is(small,p,h3){margin:5px 22px}.project h3,#directory a{display:flex;align-items:center;justify-content:space-between;gap:10px}.icon{flex:none}
+.project :is(small,p,h3){margin:5px 22px}.project h3,#directory a:not(.site-card){display:flex;align-items:center;justify-content:space-between;gap:10px}.icon{flex:none}
 #directory,.split{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 5%}
 .site-card{display:block;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);transition:transform .3s,box-shadow .3s;text-decoration:none}
 .site-card:hover{transform:translateY(-4px);box-shadow:0 12px 28px #073d2b1c;text-decoration:none}
@@ -235,3 +235,5 @@ main,footer{position:relative;z-index:2}
 @media print{.wa-float{display:none}}
 #contact .social a,footer .social a{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.08);color:#fff}
 #contact .social a:hover,#contact .social a:focus-visible,footer .social a:hover,footer .social a:focus-visible{background:var(--gold);border-color:var(--gold);color:#073d2b}
+.site-card.offline .site-meta small{color:var(--muted);font-size:12px;font-weight:600}
+.site-card.offline:hover{transform:none;box-shadow:none}.site-card.offline:hover .thumb img{transform:none}

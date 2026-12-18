@@ -92,12 +92,13 @@ if (menu) {
     }
   };
   const more = document.querySelector('#more');
-  const websites = [...document.querySelectorAll('#directory a')];
+  const websites = [...document.querySelectorAll('#directory .site-card')];
   more.hidden = false;
   websites.slice(8).forEach(link => link.hidden = true);
   more.onclick = () => {
     const next = websites.filter(link => link.hidden).slice(0, 6);
     next.forEach(link => link.hidden = false);
+    if (!next[0].matches('a')) next[0].tabIndex = -1;
     next[0].focus();
     more.hidden = !websites.some(link => link.hidden);
   };

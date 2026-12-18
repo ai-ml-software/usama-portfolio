@@ -23,8 +23,8 @@ services = [
 ('shopping-cart','E-commerce & payments','Connect storefronts, checkout and payment gateways so customers can complete purchases.',4),
 ('gauge','Performance & technical SEO','Find slow pages and indexing issues, then prioritize fixes and ongoing maintenance.',None)]
 
-domains = ['sudsonstone.com', 'ammechanicalinc.com', 'homemattersinteriors.com', 'dnlcontracting.com', 'www.shelbyelectric.net', 'stanthonysgvl.org', 'pfservicellc.com', 'pickensveterans.org', 'firepitranch.com', 'scupstatefoundation.org', 'k9doodiepatrol.com', 'rubyridgeretrievers.com', 'epoclabs.com', '864legendsgym.com', 'whky2o2cnl.wpdns.site', 'z0n5x0t5vu.wpdns.site', 'palmettofrontline.org', 'iiuctqfw1g.wpdns.site', 'coxbrosllc.com', 'houstonsolarandsecurityfilm.com', 'app.fandaqah.com/home/login', 'fandaqah.com', 'vt.fandaqah.com', 'dyafa.com']
-names = 'Suds on Stone|AM Mechanical|Home Matters Interiors|DNL Contracting|Shelby Electric|St. Anthony’s Greenville|Paralegal Freelance Services|Pickens Veterans|Fire Pit Ranch|Upstate Education & Opportunity Foundation|K9 Doodie Patrol|Ruby Ridge Retrievers|Epoc Labs|864 Legends Gym|WordPress preview · WHKY (preview unavailable)|WordPress preview · Z0N5 (preview unavailable)|Palmetto Front Line Foundation|WordPress preview · IIUC (preview unavailable)|Cox Bros Roofing|Houston Solar & Security Film'.split('|')
+domains = ['sudsonstone.com', 'ammechanicalinc.com', 'homemattersinteriors.com', 'dnlcontracting.com', 'www.shelbyelectric.net', 'stanthonysgvl.org', 'pfservicellc.com', 'pickensveterans.org', 'firepitranch.com', 'scupstatefoundation.org', 'k9doodiepatrol.com', 'rubyridgeretrievers.com', 'epoclabs.com', '864legendsgym.com', 'palmettofrontline.org', 'coxbrosllc.com', 'houstonsolarandsecurityfilm.com', 'app.fandaqah.com/home/login', 'fandaqah.com', 'vt.fandaqah.com', 'dyafa.com']
+names = 'Suds on Stone|AM Mechanical|Home Matters Interiors|DNL Contracting|Shelby Electric|St. Anthony’s Greenville|Paralegal Freelance Services|Pickens Veterans|Fire Pit Ranch|Upstate Education & Opportunity Foundation|K9 Doodie Patrol|Ruby Ridge Retrievers|Epoc Labs|864 Legends Gym|Palmetto Front Line Foundation|Cox Bros Roofing|Houston Solar & Security Film'.split('|')
 from bs4 import BeautifulSoup
 
 
@@ -91,6 +91,8 @@ service_cards = ''
 for symbol,label,copy,target in services:
     link = projects[target][0]+'.html' if target is not None else '#experience'
     service_cards += f'<a class="service" href="{link}"><i>{icon(symbol)}</i><div><h3>{escape(label)}</h3><p>{copy}</p><strong>{escape(projects[target][1]) if target is not None else "See experience"} ↗</strong></div></a>\n'
+# Sites whose live HTTPS certificate is invalid: credited by name, not linked
+OFFLINE = {'dnlcontracting.com', 'pickensveterans.org'}
 directory_items = ''
 for label,domain in zip(names,domains):
     key = domain.replace('.','-').replace('/','-')
@@ -99,7 +101,10 @@ for label,domain in zip(names,domains):
         thumb = f'<img loading="lazy" src="{thumb_path}" alt="{escape(label)} website screenshot" width="320" height="200">'
     else:
         thumb = f'<span class="thumb-placeholder">{escape(label[:1])}</span>'
-    directory_items += f'<a class="site-card" href="https://{domain}"><div class="thumb">{thumb}</div><div class="site-meta"><span>{escape(label)}</span>{arrow}</div></a>'
+    if domain in OFFLINE:
+        directory_items += f'<div class="site-card offline"><div class="thumb">{thumb}</div><div class="site-meta"><span>{escape(label)}</span><small>No longer online</small></div></div>'
+    else:
+        directory_items += f'<a class="site-card" href="https://{domain}"><div class="thumb">{thumb}</div><div class="site-meta"><span>{escape(label)}</span>{arrow}</div></a>'
 directory = directory_items
 source = BeautifulSoup(Path('usama-cv-index.html').read_text(encoding='utf8'), 'html.parser')
 timeline = ''
@@ -112,15 +117,14 @@ for group in source.select('.accordion > div'):
     heading = escape(group.button.contents[0].strip())
     links = ''
     for item in group.select('li'):
-        url = escape(item.a['href'])
         label = escape(item.get_text(' ',strip=True).split(' – ')[0])
-        links += f'<li><a href="{url}">{label} ↗</a></li>'
+        links += f'<li><a href="{escape(item.a["href"])}">{label} ↗</a></li>' if item.a else f'<li>{label}</li>'
     certificates += f'<details><summary>{heading} ({len(group.select("li"))})</summary><ul>{links}</ul></details>' 
 questions = [
 ('Which engineering roles fit your background?', 'My strongest fit is full-stack software engineering for SaaS, fintech and web products. I also work across frontend, backend, mobile and cloud delivery. See my <a href="#experience">employment history</a> or <a href="Usama-Khan-CV.pdf" download>download my PDF CV</a>.'),
 ('What have you built with React and Node.js?', 'At Salsoft I developed Next.js applications and Node.js APIs. At Tekunity I led React and Vue work and optimized database queries. TypeScript is part of my <a href="#skills">frontend toolkit</a>.'),
 ('Do you have experience with AI and MLOps?', 'My skills include Python, LLM applications and MLOps workflows. I’ve worked with AWS, Azure, Docker, Kubernetes and automated delivery. See my <a href="#certificates">AI and data science courses</a> and <a href="#experience">cloud experience</a>.'),
-('Have you worked on financial software?', 'Yes. My experience includes tenant isolation and access controls at Fandaqah, plus maintenance of core banking systems such as Unison, IRIS and T24 (Temenos) at HBL and Allied Bank. For payments work, see <a href="rollpay.html">Rollpay</a> and <a href="digital-dj-tips.html">Digital DJ Tips</a>.'),
+('Have you worked on financial software?', 'Yes. My experience includes tenant isolation and access controls at Fandaqah, plus two years as a Customer Service Officer at HBL and Allied Bank working daily in core banking systems such as T24 (Temenos), IRIS and Unison. For payments work, see <a href="rollpay.html">Rollpay</a> and <a href="digital-dj-tips.html">Digital DJ Tips</a>.'),
 ('Where are you based and which languages do you speak?', 'My professional bases are Riyadh and Karachi. I speak English and Urdu at native or bilingual level and Arabic at professional working level. <a href="#contact">Send your team’s time zone</a> to discuss overlap.'),
 ('What kinds of projects do you take on?','I build business websites, SaaS products, mobile apps and online stores. I also join existing teams for frontend or backend work. See my <a href="#projects">featured projects</a>.'),
 ('Do you work with international clients?','Yes. We can agree on shared hours for calls and use written updates for decisions that don’t need a meeting.'),
@@ -143,8 +147,8 @@ body = f'''<header><div class="wrap bar">{logo.replace('index.html','')}<button 
 <section class="wrap block" id="services"><h2>My services</h2><div class="grid">{service_cards}</div></section>
 <section class="tint" id="projects"><div class="wrap block"><h2>Featured projects</h2><div class="filters" hidden>{''.join(f'<button aria-pressed="{str(kind=="All").lower()}">{kind}</button>' for kind in ['All','SaaS','Web','Mobile','Full-Stack'])}</div><div class="grid">{cards}</div></div></section>
 <section class="wrap block"><h2>Website portfolio</h2><div id="directory">{directory}</div><button hidden class="btn" id="more" aria-controls="directory">Load more websites</button></section>
-<section class="dark"><div class="wrap split block"><div><small>Hotel management system</small><h2>Fandaqah</h2><p>As a Full Stack Developer at Fandaqah Information Technology, I work on web and mobile software for hospitality. The hotel management system supports hotels and serviced apartments.</p></div><div class="domains">{''.join(f'<a href="https://{domain}">{domain} ↗</a>' for domain in domains[20:])}</div></div></section>
-<div class="wrap split block"><section id="about"><small>Riyadh &amp; Karachi · Remote worldwide</small><h2>I’m Usama Khan.</h2><p>I’m a full-stack developer and AI/ML engineer with 10+ years of professional experience across software delivery and banking. I work with product teams from the first interface to deployment and monitoring.</p><p>At HBL and Allied Bank I maintained fintech and core-banking software such as Unison, IRIS and T24 (Temenos), and saw how much clarity matters when a customer has a question about a transaction. Today I bring that hands-on banking-systems experience to <a href="rollpay.html">payment software</a> and multi-tenant applications where access and data boundaries matter.</p>{cv}<p><a href="usama-cv-index.html">Read my full CV and cover letter →</a></p>
+<section class="dark"><div class="wrap split block"><div><small>Hotel management system</small><h2>Fandaqah</h2><p>As a Full Stack Developer at Fandaqah Information Technology, I work on web and mobile software for hospitality. The hotel management system supports hotels and serviced apartments.</p></div><div class="domains">{''.join(f'<a href="https://{domain}">{domain} ↗</a>' for domain in domains[17:])}</div></div></section>
+<div class="wrap split block"><section id="about"><small>Riyadh &amp; Karachi · Remote worldwide</small><h2>I’m Usama Khan.</h2><p>I’m a full-stack developer and AI/ML engineer with 10+ years of professional experience across software delivery and banking. I work with product teams from the first interface to deployment and monitoring.</p><p>As a Customer Service Officer at HBL and Allied Bank I worked daily in core banking systems such as T24 (Temenos), IRIS and Unison, and saw how much clarity matters when a customer has a question about a transaction. Today I bring that banking-systems experience to <a href="rollpay.html">payment software</a> and multi-tenant applications where access and data boundaries matter.</p>{cv}<p><a href="usama-cv-index.html">Read my full CV and cover letter →</a></p>
 <h3>Education</h3><p>Bachelor of Software Engineering · 2014<br>NED University of Engineering &amp; Technology, Karachi</p><p>2012–2014 · Intermediate Science (Pre-Engineering)<br>2010–2011 · Matriculation (Computer Science)</p><h3>Languages</h3><p>English and Urdu · Native / bilingual<br>Arabic · Professional working proficiency</p><a href="#certificates">Explore my courses and certifications ↓</a></section>
 
 

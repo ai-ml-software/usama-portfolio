@@ -56,16 +56,20 @@ logo = '<a class="logo" href="index.html#home"><b>&lt;/&gt;</b> Usama<span>.</sp
 cv = '<a class="btn outline" download href="Usama-Khan-CV.pdf">Download CV (PDF) '+icon('download')+'</a>' 
 nav = ''.join(f'<a href="#{label.lower()}">{label}</a>' for label in ['Home','Services','Projects','About','Experience','FAQs','Contact'])
 mail = 'kosama685@gmail.com'
-SITE = 'https://your-domain.com'  # replace with final public domain
+SITE = ''  # Set only after the final public domain is confirmed.
 
 def page(title,description,body,schema,path=''):
+    share_url = f'{SITE}/{path}' if SITE else ''
+    share_meta = (f'<meta property="og:image" content="{SITE}/media/illustration.webp"><meta property="og:url" content="{share_url}">'
+                  f'<meta name="twitter:image" content="{SITE}/media/illustration.webp"><link rel="canonical" href="{share_url}">') if SITE else ''
+    og_type = 'article' if schema.get('@type') == 'Article' else 'website'
+    twitter_card = 'summary_large_image' if SITE else 'summary'
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(title)}</title><meta name="description" content="{escape(description)}">
 <meta property="og:title" content="{escape(title)}"><meta property="og:description" content="{escape(description)}">
-<meta property="og:type" content="website"><meta property="og:image" content="{SITE}/media/illustration.webp"><meta property="og:url" content="{SITE}/{path}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{escape(title)}"><meta name="twitter:description" content="{escape(description)}"><meta name="twitter:image" content="{SITE}/media/illustration.webp">
-<link rel="canonical" href="{SITE}/{path}">
+<meta property="og:type" content="{og_type}">{share_meta}
+<meta name="twitter:card" content="{twitter_card}"><meta name="twitter:title" content="{escape(title)}"><meta name="twitter:description" content="{escape(description)}">
 <link rel="preload" as="font" href="media/manrope.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css"><script defer src="site.js"></script>
 <script type="application/ld+json">{json.dumps({'@context':'https://schema.org',**schema},ensure_ascii=False)}</script></head>
@@ -109,23 +113,25 @@ for label,domain in zip(names,domains):
 directory = directory_items
 
 # Additional products supplied for the global portfolio catalogue.
+EXTERNAL_LISTING = 'https://www.abdulkarimtaji.com/software-and-web-development#work'
+# Public destinations establish a product/profile exists, not personal contribution.
 portfolio_products = [
-('UAE Entry Visa','Travel/Tourism','Dubai travel agency website for UAE entry visas, holiday packages and travel services.','https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=800&q=80'),
-('Aile Properties','Real Estate','Dubai property website for buying, selling and renting homes, including luxury and investment listings.','https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80'),
-('Design Iconic','Design/Tools','Browser-based logo maker for designing and downloading custom brand marks.','https://images.unsplash.com/photo-1626785774625-ddcddc3445e9?w=800&q=80'),
-('Go4 World Business','B2B/Marketplace','Global B2B marketplace for product discovery, supplier research and import/export leads.','https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80'),
-('Easy Campus','Education/LMS','Learning and school management platform for institutional administration and e-learning.','https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=800&q=80'),
-('Trade Mate Sports','Sports/Analytics','Sports trading analytics platform with tools, strategies and market analysis.','https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=800&q=80'),
-('Solo.to','Social/Tools','Link-in-bio tool for personal microsites and digital business cards.','https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80'),
-("Stella’s Kitchen Co",'Food/Health','Meal delivery website presenting fresh, gluten-free and whole-food meal plans.','https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=800&q=80'),
-('BlaBlaCar UK','Transportation','Ride-sharing and coach booking platform for affordable UK and European trips.','https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&q=80'),
-('ClearEarth ERP','ERP/SaaS','Multi-tenant recycling ERP covering CRM, quotes, inspections, work orders, VAT invoicing, accounting and HR.','https://abdulkarimtaji.com/images/projects/clearearth-erp.svg'),
-('Jyotish Astrology','Astrology/AI','Vedic birth-chart app with Swiss Ephemeris calculations, dashas, transits, AI readings and numerology.','https://abdulkarimtaji.com/images/projects/jyotish-astrology.svg'),
-('Business Idea Generator','AI/Reports','AI-assisted business idea reports with streamed sections, follow-up chat, comparisons and document exports.','https://abdulkarimtaji.com/images/projects/business-idea-generator.svg'),
-('Building Management','Property/SaaS','Property operations platform for buildings, residents, maintenance, finance, vendors and security workflows.','https://abdulkarimtaji.com/images/projects/building-management.svg'),
-('CGA Games','E-commerce','GCC gaming store with supplier fulfilment, retries, loyalty, bilingual storefront and admin tools.','https://abdulkarimtaji.com/images/projects/cga-games.svg'),
-('Video Generator','AI/Media','Automated video pipeline from concept to story, shot plan, images and image-to-video clips.','https://abdulkarimtaji.com/images/projects/video-generator.svg'),
-('Jobber','Automation/AI','Job application workflow automation with AI-assisted answers and an application tracking dashboard.','https://abdulkarimtaji.com/images/projects/jobber.svg'),
+('UAE Entry Visa','Travel/Tourism','Dubai travel agency website for UAE entry visas, holiday packages and travel services.','https://uaeentryvisa.com/','Public product page'),
+('Aile Properties','Real Estate','Dubai property website for buying, selling and renting homes, including luxury and investment listings.','https://uae.dubizzle.com/property-agencies/aile-properties-301363/','Directory profile; official site not verified'),
+('Design Iconic','Design/Tools','Browser-based logo maker for designing and downloading custom brand marks.',None,'No public product destination verified'),
+('Go4 World Business','B2B/Marketplace','Global B2B marketplace for product discovery, supplier research and import/export leads.','https://www.go4worldbusiness.com/','Public product page'),
+('Easy Campus','Education/LMS','Learning and school management platform for institutional administration and e-learning.','https://easycampus.io/','Public product page'),
+('Trade Mate Sports','Sports/Analytics','Sports trading analytics platform with tools, strategies and market analysis.','https://www.tradematesports.com/','Public product page'),
+('Solo.to','Social/Tools','Link-in-bio tool for personal microsites and digital business cards.','https://solo.to/','Public product page'),
+("Stella?s Kitchen Co",'Food/Health','Meal delivery website presenting fresh, gluten-free and whole-food meal plans.',None,'No public product destination verified'),
+('BlaBlaCar UK','Transportation','Ride-sharing and coach booking platform for affordable UK and European trips.','https://www.blablacar.co.uk/','Public product page'),
+('ClearEarth ERP','ERP/SaaS','Multi-tenant recycling ERP covering CRM, quotes, inspections, work orders, VAT invoicing, accounting and HR.',None,'External listing only; Usama?s role unverified'),
+('Jyotish Astrology','Astrology/AI','Vedic birth-chart app with Swiss Ephemeris calculations, dashas, transits, AI readings and numerology.',None,'External listing only; Usama?s role unverified'),
+('Business Idea Generator','AI/Reports','AI-assisted business idea reports with streamed sections, follow-up chat, comparisons and document exports.',None,'External listing only; Usama?s role unverified'),
+('Building Management','Property/SaaS','Property operations platform for buildings, residents, maintenance, finance, vendors and security workflows.',None,'External listing only; Usama?s role unverified'),
+('CGA Games','E-commerce','GCC gaming store with supplier fulfilment, retries, loyalty, bilingual storefront and admin tools.',None,'External listing only; Usama?s role unverified'),
+('Video Generator','AI/Media','Automated video pipeline from concept to story, shot plan, images and image-to-video clips.',None,'External listing only; Usama?s role unverified'),
+('Jobber','Automation/AI','Job application workflow automation with AI-assisted answers and an application tracking dashboard.',None,'External listing only; Usama?s role unverified'),
 ]
 def product_artwork(name, category, index):
     slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
@@ -139,10 +145,15 @@ def product_artwork(name, category, index):
     path.write_text(svg, encoding='utf8')
     return path.as_posix()
 
-for i, (name, category, description, image) in enumerate(portfolio_products):
+for i, (name, category, description, url, evidence) in enumerate(portfolio_products):
     image = product_artwork(name, category, i)
-    portfolio_products[i] = (name, category, description, image)
-portfolio_cards = ''.join(f'<article class="catalog-card" data-category="{escape(category)}" data-search="{escape((name+" "+category+" "+description).lower())}"><div class="catalog-art"><img loading="lazy" decoding="async" src="{escape(image)}" alt="" width="800" height="500"></div><div class="catalog-copy"><small>{escape(category)}</small><h3>{escape(name)}</h3><p>{escape(description)}</p></div></article>' for i,(name,category,description,image) in enumerate(portfolio_products))
+    portfolio_products[i] = (name, category, description, image, url, evidence)
+portfolio_cards = ''
+for name, category, description, image, url, evidence in portfolio_products:
+    image_alt = escape(f'Abstract portfolio artwork for {name}, in the {category} category.')
+    destination = f'<a class="product-link" href="{escape(url)}" target="_blank" rel="noopener">Visit public page ?</a>' if url else ''
+    evidence_text = f'<a href="{EXTERNAL_LISTING}" target="_blank" rel="noopener">{escape(evidence)}</a>' if evidence.startswith('External listing only') else escape(evidence)
+    portfolio_cards += f'<article class="catalog-card" data-category="{escape(category)}" data-search="{escape((name+" "+category+" "+description).lower())}"><div class="catalog-art"><img loading="lazy" decoding="async" src="{escape(image)}" alt="{image_alt}" width="800" height="500"></div><div class="catalog-copy"><small>{escape(category)}</small><h3>{escape(name)}</h3><p>{escape(description)}</p><p class="product-evidence">{evidence_text}</p>{destination}</div></article>'
 
 ai_products = [
 ('Pulse AI','AI/Analytics','“Ask your database”: guarded read-only queries for Postgres, MySQL or MongoDB, with live KPI dashboards, charts and maps.'),
@@ -151,7 +162,7 @@ ai_products = [
 ('Socialposter','Marketing/AI','Scheduled AI-generated images and captions for business social channels, with per-business schedules, logo tools and product posts.'),
 ('Upwork Automation','Automation/AI','Freelance job discovery and proposal support with relevance scoring, milestone and pricing suggestions, alerts and evidence tracking.'),
 ]
-ai_cards = ''.join(f'<article class="ai-card"><span class="ai-mark" aria-hidden="true">{i:02}</span><small>{escape(category)}</small><h3>{escape(name)}</h3><p>{escape(description)}</p></article>' for i,(name,category,description) in enumerate(ai_products,1))
+ai_cards = ''.join(f'<article class="ai-card"><span class="ai-mark" aria-hidden="true">{i:02}</span><small>{escape(category)}</small><h3>{escape(name)}</h3><p>{escape(description)}</p><p class="product-evidence"><a href="{EXTERNAL_LISTING}" target="_blank" rel="noopener">External listing only; Usama?s role unverified</a></p></article>' for i,(name,category,description) in enumerate(ai_products,1))
 source = BeautifulSoup(Path('usama-cv-index.html').read_text(encoding='utf8'), 'html.parser')
 timeline = ''
 for entry in source.select('.timeline-item'):
@@ -192,7 +203,7 @@ body = f'''<header><div class="wrap bar">{logo.replace('index.html','')}<button 
 <svg class="wave" preserveAspectRatio="none" viewBox="0 0 1440 120" aria-hidden="true"><path fill="#ffbe20" d="M250 121Q1050 112 1440 0V120Z"/><path fill="white" d="M0 120Q1090 123 1440 42V120Z"/></svg></section>
 <section class="wrap block" id="services"><h2>My services</h2><div class="grid">{service_cards}</div></section>
 <section class="tint" id="projects"><div class="wrap block"><h2>Featured projects</h2><div class="filters" hidden>{''.join(f'<button aria-pressed="{str(kind=="All").lower()}">{kind}</button>' for kind in ['All','SaaS','Web','Mobile','Full-Stack'])}</div><div class="grid">{cards}</div></div></section>
-<section class="catalog-section tint" id="global-portfolio"><div class="wrap block"><div class="catalog-heading"><small>Selected digital products</small><h2>Global product portfolio</h2><p>Explore 16 product and platform projects across travel, property, education, commerce, analytics and more. Each card describes the supplied project scope; category filters help you find relevant experience.</p></div><div class="catalog-filters" role="group" aria-label="Filter product categories"><button type="button" aria-pressed="true" data-filter="all">All 16</button>{''.join(f'<button type="button" aria-pressed="false" data-filter="{escape(category)}">{escape(category)}</button>' for category in dict.fromkeys(x[1] for x in portfolio_products))}</div><div class="catalog-grid" id="product-catalog">{portfolio_cards}</div><button class="btn catalog-more" id="catalog-more" type="button" aria-controls="product-catalog">Load more products</button></div></section>
+<section class="catalog-section tint" id="global-portfolio"><div class="wrap block"><div class="catalog-heading"><small>Selected digital products</small><h2>Global product portfolio</h2><p>Explore 16 product and platform projects across travel, property, education, commerce, analytics and more. Public links identify product pages or profiles, not personal contribution. These project descriptions also appear on an <a href="{EXTERNAL_LISTING}" target="_blank" rel="noopener">external developer portfolio</a>; Usama?s role has not been independently verified.</p></div><div class="catalog-filters" role="group" aria-label="Filter product categories"><button type="button" aria-pressed="true" aria-controls="product-catalog" data-filter="all">All 16</button>{''.join(f'<button type="button" aria-pressed="false" aria-controls="product-catalog" data-filter="{escape(category)}">{escape(category)}</button>' for category in dict.fromkeys(x[1] for x in portfolio_products))}</div><p class="sr-only" id="catalog-status" role="status"></p><div class="catalog-grid" id="product-catalog">{portfolio_cards}</div><button hidden class="btn catalog-more" id="catalog-more" type="button" aria-controls="product-catalog">Load more products</button></div></section>
 <section class="ai-suite" id="ai-products"><div class="wrap block"><div class="ai-heading"><small>Applied AI &amp; automation</small><h2>Five focused AI products</h2><p>Separate product concepts spanning analytics, mobile experiences, social content and workflow automation.</p></div><div class="ai-grid">{ai_cards}</div></div></section>
 <section class="wrap block"><h2>Website portfolio</h2><p>Client and company websites across service businesses, hospitality, retail and community organizations.</p><div id="directory">{directory}</div><button hidden class="btn" id="more" aria-controls="directory">Load more websites</button></section>
 <section class="dark"><div class="wrap split block"><div><small>Hotel management system</small><h2>Fandaqah</h2><p>As a Full Stack Developer at Fandaqah Information Technology, I work on web and mobile software for hospitality. The hotel management system supports hotels and serviced apartments.</p></div><div class="domains">{''.join(f'<a href="https://{domain}">{domain} ↗</a>' for domain in domains[17:])}</div></div></section>
@@ -224,4 +235,4 @@ profile = {'@type':'Person','name':'Usama Khan','jobTitle':'Full Stack Developer
 answers = [{'@type':'Question','name':question,'acceptedAnswer':{'@type':'Answer','text':BeautifulSoup(answer,'html.parser').get_text()}} for question,answer in questions]
 Path('index.html').write_text(page('Usama Khan | Full Stack Developer & MLOps Engineer | Global Product Portfolio',
     'Explore Usama Khan’s global portfolio of 16 digital products across travel, real estate, education, SaaS, e-commerce and AI, plus five AI automation tools and nine featured case studies.',
-    body,{'@graph':[profile,{'@type':'FAQPage','mainEntity':answers},{'@type':'ItemList','name':'Global product portfolio','numberOfItems':len(portfolio_products),'itemListElement':[{'@type':'ListItem','position':i,'name':name,'description':description} for i,(name,category,description,image) in enumerate(portfolio_products,1)]},{'@type':'ItemList','name':'AI products and automation tools','numberOfItems':len(ai_products),'itemListElement':[{'@type':'ListItem','position':i,'name':name,'description':description} for i,(name,category,description) in enumerate(ai_products,1)]}]} , path=''), encoding='utf8')
+    body,{'@graph':[profile,{'@type':'FAQPage','mainEntity':answers},{'@type':'ItemList','name':'Global product portfolio','numberOfItems':len(portfolio_products),'itemListElement':[{'@type':'ListItem','position':i,'name':name,'description':description,**({'url':url} if url else {})} for i,(name,category,description,image,url,evidence) in enumerate(portfolio_products,1)]},{'@type':'ItemList','name':'AI products and automation tools','numberOfItems':len(ai_products),'itemListElement':[{'@type':'ListItem','position':i,'name':name,'description':description} for i,(name,category,description) in enumerate(ai_products,1)]}]} , path=''), encoding='utf8')

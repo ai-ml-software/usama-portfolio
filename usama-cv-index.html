@@ -12,17 +12,13 @@
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Usama Khan – Full Stack Developer | MLOps & AI/ML Engineer">
 <meta property="og:description" content="10+ years delivering scalable full-stack platforms, AI-powered services & bank-grade fintech solutions. React, Node.js, ASP.NET Core, Python, AWS, Kubernetes expert.">
-<meta property="og:url" content="https://usamakhan.dev/">
 <meta property="og:site_name" content="Usama Khan Portfolio">
 <meta property="og:locale" content="en_US">
 <meta property="profile:first_name" content="Usama">
 <meta property="profile:last_name" content="Khan">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Usama Khan – Full Stack Developer | MLOps & AI/ML Engineer">
 <meta name="twitter:description" content="10+ years delivering scalable full-stack platforms, AI services & fintech solutions. React, Node.js, Python, AWS expert based in Riyadh & Karachi.">
-<meta property="og:image" content="https://your-domain.com/media/illustration.webp">
-<meta name="twitter:image" content="https://your-domain.com/media/illustration.webp">
-<link rel="canonical" href="https://your-domain.com/usama-cv-index.html">
 <meta name="geo.region" content="SA-01">
 <meta name="geo.placename" content="Riyadh, Saudi Arabia">
 <meta name="geo.position" content="24.7136;46.6753">
@@ -118,7 +114,6 @@ body.dark .score-pill.blue{background:#1e3a5f;color:#93c5fd}
   "name": "Usama Khan",
   "jobTitle": "Full Stack Developer & MLOps Engineer",
   "description": "Accomplished Full Stack Developer with 10+ years of end-to-end delivery experience across fintech, SaaS, and enterprise ecosystems. Expert in React, Node.js, ASP.NET Core, Python, AWS, Kubernetes.",
-  "url": "https://usamakhan.dev/",
   "telephone": "+966-510-451995",
   "email": "kosama685@gmail.com",
   "address": [
@@ -148,12 +143,7 @@ body.dark .score-pill.blue{background:#1e3a5f;color:#93c5fd}
   "@type":"WebPage",
   "name":"Usama Khan – Full Stack Developer CV & Cover Letter",
   "description":"Europass-style CV and Cover Letter for Usama Khan, Full Stack Developer & MLOps Engineer with 10+ years experience.",
-  "url":"https://usamakhan.dev/",
-  "mainEntity":{"@type":"Person","name":"Usama Khan"},
-  "breadcrumb":{"@type":"BreadcrumbList","itemListElement":[
-    {"@type":"ListItem","position":1,"name":"Home","item":"https://usamakhan.dev/"},
-    {"@type":"ListItem","position":2,"name":"CV & Cover Letter","item":"https://usamakhan.dev/cv"}
-  ]}
+  "mainEntity":{"@type":"Person","name":"Usama Khan"}
 }
 </script>
 <script type="application/ld+json">
@@ -554,16 +544,14 @@ document.querySelectorAll(".accordion button").forEach(btn=>{
   const schemas=document.querySelectorAll('script[type="application/ld+json"]');
   schemas.length>=2?pass("Schema.org JSON-LD",schemas.length+" structured data blocks"):fail("Schema.org JSON-LD","Only "+schemas.length+" blocks (need ≥2)");
 
-  let personSchema=false, breadcrumb=false;
+  let personSchema=false;
   schemas.forEach(s=>{
     try{
       const d=JSON.parse(s.textContent);
       if(d["@type"]==="Person")personSchema=true;
-      if(d.breadcrumb||d["@type"]==="BreadcrumbList")breadcrumb=true;
     }catch(e){}
   });
   personSchema?pass("Person Schema","Person structured data found"):fail("Person Schema","No Person schema detected");
-  breadcrumb?pass("Breadcrumb Schema","BreadcrumbList markup present"):fail("Breadcrumb Schema","No breadcrumb structured data");
 
   const semantic=document.querySelectorAll("main,header,footer,article,aside,nav,section");
   semantic.length>=5?pass("Semantic HTML5",semantic.length+" semantic elements"):fail("Semantic HTML5","Only "+semantic.length+" semantic tags");
@@ -618,7 +606,7 @@ document.querySelectorAll(".accordion button").forEach(btn=>{
   const headChecks=checks.filter(c=>["Single H1 Tag","Heading Hierarchy"].includes(c.label));
   const headPct=Math.round((headChecks.filter(c=>c.ok).length/headChecks.length)*100);
 
-  const schemaChecks=checks.filter(c=>["Schema.org JSON-LD","Person Schema","Breadcrumb Schema","Microdata (itemprop)","Semantic Time Elements"].includes(c.label));
+  const schemaChecks=checks.filter(c=>["Schema.org JSON-LD","Person Schema","Microdata (itemprop)","Semantic Time Elements"].includes(c.label));
   const schemaPct=Math.round((schemaChecks.filter(c=>c.ok).length/schemaChecks.length)*100);
 
   const semChecks=checks.filter(c=>["Semantic HTML5","ARIA Roles","Accessible Buttons","HTML Lang Attribute","Skip Navigation Link","Internal Anchor Links"].includes(c.label));

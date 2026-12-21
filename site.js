@@ -219,10 +219,10 @@ if (catalogue) {
   const cards = [...catalogue.querySelectorAll('.catalog-card')];
   const filters = [...document.querySelectorAll('.catalog-filters [data-filter]')];
   const more = document.querySelector('#catalog-more');
+  const status = document.querySelector('#catalog-status');
   let activeCategory = 'all';
   const visibleLimit = 8;
-  cards.forEach((card, index) => { card.hidden = index >= visibleLimit; });
-  function renderCatalog(reset = false) {
+  function renderCatalog(reset = false, announce = false) {
     if (reset) catalogue.dataset.shown = String(visibleLimit);
     const shown = Number(catalogue.dataset.shown || visibleLimit);
     let eligible = 0;
@@ -232,16 +232,18 @@ if (catalogue) {
       if (matches) eligible++;
     }
     more.hidden = eligible <= shown;
-    more.textContent = `Load more products (${Math.min(shown, eligible)} of ${eligible})`;
+    const visible = Math.min(shown, eligible);
+    const categoryName = activeCategory === 'all' ? 'all categories' : activeCategory;
+    if (announce) status.textContent = `Showing ${visible} of ${eligible} products in ${categoryName}.`;
   }
   filters.forEach(button => button.addEventListener('click', () => {
     activeCategory = button.dataset.filter;
     filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-    renderCatalog(true);
+    renderCatalog(true, true);
   }));
   more.addEventListener('click', () => {
     catalogue.dataset.shown = String(Number(catalogue.dataset.shown || visibleLimit) + 4);
-    renderCatalog();
+    renderCatalog(false, true);
   });
   renderCatalog(true);
 }

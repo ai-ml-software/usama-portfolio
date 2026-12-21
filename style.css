@@ -302,3 +302,9 @@ main,footer{position:relative;z-index:2}
 #global-portfolio,#ai-products{scroll-margin-top:100px}
 
 .catalog-card:before,.ai-card:before{display:none}
+
+.product-evidence{margin-top:10px!important;font-size:11px!important;line-height:1.4!important;color:var(--muted)}
+.product-evidence a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
+.product-link{display:inline-block;margin-top:8px;color:var(--green);font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ai-card .product-evidence a{color:#f4ca61}
+[data-theme="dark"] .product-evidence a,[data-theme="dark"] .product-link{color:#65d5a8}

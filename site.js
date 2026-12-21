@@ -212,3 +212,36 @@ if (bottomNav) {
   window.addEventListener('load', queueTab);
   tabs.forEach(t => t.addEventListener('click', () => setTimeout(updateTab, 400)));
 }
+
+// Product catalogue: category filtering plus progressive reveal without a network request.
+const catalogue = document.querySelector('#product-catalog');
+if (catalogue) {
+  const cards = [...catalogue.querySelectorAll('.catalog-card')];
+  const filters = [...document.querySelectorAll('.catalog-filters [data-filter]')];
+  const more = document.querySelector('#catalog-more');
+  let activeCategory = 'all';
+  const visibleLimit = 8;
+  cards.forEach((card, index) => { card.hidden = index >= visibleLimit; });
+  function renderCatalog(reset = false) {
+    if (reset) catalogue.dataset.shown = String(visibleLimit);
+    const shown = Number(catalogue.dataset.shown || visibleLimit);
+    let eligible = 0;
+    for (const card of cards) {
+      const matches = activeCategory === 'all' || card.dataset.category === activeCategory;
+      card.hidden = !matches || eligible >= shown;
+      if (matches) eligible++;
+    }
+    more.hidden = eligible <= shown;
+    more.textContent = `Load more products (${Math.min(shown, eligible)} of ${eligible})`;
+  }
+  filters.forEach(button => button.addEventListener('click', () => {
+    activeCategory = button.dataset.filter;
+    filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    renderCatalog(true);
+  }));
+  more.addEventListener('click', () => {
+    catalogue.dataset.shown = String(Number(catalogue.dataset.shown || visibleLimit) + 4);
+    renderCatalog();
+  });
+  renderCatalog(true);
+}
